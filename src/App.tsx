@@ -11,6 +11,8 @@ import { SearchModal } from '@/components/SearchModal';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { PageTransition } from '@/components/PageTransition';
 import { CustomCursor } from '@/components/CustomCursor';
+import { BrandLoader } from '@/components/transitions/BrandLoader';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const ShopPage = lazy(() => import('@/pages/ShopPage'));
@@ -23,8 +25,8 @@ const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const TrackOrderPage = lazy(() => import('@/pages/TrackOrderPage'));
 
 const RouteFallback: React.FC = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[#050B14] text-xs uppercase tracking-[0.28em] text-[#A3C4C7]">
-    Kundaroma
+  <div className="flex min-h-[100svh] items-center justify-center bg-[#050B14]">
+    <BrandLoader label="Distilling coastal experience" size="lg" />
   </div>
 );
 
@@ -71,6 +73,7 @@ export function App() {
           </main>
 
           <FooterSection />
+          <ScrollToTopButton />
         </SmoothScrollProvider>
       </BrowserRouter>
     </HelmetProvider>

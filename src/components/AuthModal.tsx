@@ -3,6 +3,7 @@ import { ArrowLeft, Mail, ShieldCheck, X } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { authService } from '@/services/authService';
 import { BRAND_INFO } from '@/data/brand';
+import { AsyncActionContent } from '@/components/transitions/BrandLoader';
 
 export const AuthModal: React.FC = () => {
   const { isOpen, view, pendingEmail, user, closeAuth, setView, setPendingEmail, setUser, logout } =
@@ -171,9 +172,8 @@ export const AuthModal: React.FC = () => {
                     resetMessages();
                     setView('login');
                   }}
-                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${
-                    view === 'login' ? 'bg-[#D9A55B] font-semibold text-[#050B14]' : 'text-[#E9DCC6]/70'
-                  }`}
+                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${view === 'login' ? 'bg-[#D9A55B] font-semibold text-[#050B14]' : 'text-[#E9DCC6]/70'
+                    }`}
                 >
                   Login
                 </button>
@@ -183,11 +183,10 @@ export const AuthModal: React.FC = () => {
                     resetMessages();
                     setView('register');
                   }}
-                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${
-                    view === 'register'
-                      ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
-                      : 'text-[#E9DCC6]/70'
-                  }`}
+                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${view === 'register'
+                    ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
+                    : 'text-[#E9DCC6]/70'
+                    }`}
                 >
                   Register
                 </button>
@@ -248,9 +247,9 @@ export const AuthModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-opacity disabled:opacity-60"
+                  className="min-h-[46px] w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-opacity disabled:opacity-60"
                 >
-                  {loading ? 'Signing in...' : 'Login'}
+                  <AsyncActionContent state={loading ? 'loading' : 'idle'} idleLabel="Login" />
                 </button>
               </form>
             )}
@@ -296,9 +295,12 @@ export const AuthModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] disabled:opacity-60"
+                  className="min-h-[46px] w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] disabled:opacity-60"
                 >
-                  {loading ? 'Sending…' : 'Send Verification Code'}
+                  <AsyncActionContent
+                    state={loading ? 'loading' : 'idle'}
+                    idleLabel="Send Verification Code"
+                  />
                 </button>
               </form>
             )}

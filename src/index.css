@@ -70,6 +70,7 @@ body {
   position: relative;
   display: inline-block;
 }
+
 .link-underline::after {
   content: '';
   position: absolute;
@@ -82,6 +83,7 @@ body {
   transform-origin: right center;
   transition: transform 0.45s var(--ease-luxury);
 }
+
 .link-underline:hover::after,
 .link-underline:focus-visible::after {
   transform: scaleX(1);
@@ -101,6 +103,7 @@ body {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -112,10 +115,47 @@ body {
   animation: marquee-scroll 28s linear infinite;
 }
 
+@keyframes water-fill {
+  0% {
+    height: 15%;
+  }
+  50% {
+    height: 78%;
+  }
+  100% {
+    height: 15%;
+  }
+}
+
+.animate-water-fill {
+  animation: water-fill 2.2s ease-in-out infinite;
+}
+
+@keyframes coastal-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-coastal-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(14, 58, 71, 0.25) 0%,
+    rgba(163, 196, 199, 0.16) 50%,
+    rgba(14, 58, 71, 0.25) 100%
+  );
+  background-size: 200% 100%;
+  animation: coastal-shimmer 1.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
   }
+
   .has-grain::after {
     display: none;
   }
@@ -123,6 +163,7 @@ body {
 
 /* Hide default cursor on desktop when custom cursor active */
 @media (pointer: fine) {
+
   body.custom-cursor-active,
   body.custom-cursor-active a,
   body.custom-cursor-active button {
@@ -142,6 +183,7 @@ body {
   font-weight: 600;
   border-radius: 9999px;
 }
+
 .skip-link:focus {
   top: 1rem;
 }

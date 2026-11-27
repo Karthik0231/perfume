@@ -7,6 +7,7 @@ import { useCartStore } from '@/store/useCartStore';
 import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
 import { Magnetic } from '@/components/Magnetic';
 import { Wordmark3D } from '@/components/Wordmark3D';
+import { FounderBadge } from '@/components/FounderBadge';
 
 export const HeroScene: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -18,6 +19,7 @@ export const HeroScene: React.FC = () => {
   const rightWordRef = useRef<HTMLDivElement>(null);
   const bottleWrapRef = useRef<HTMLDivElement>(null);
   const bottleFloatRef = useRef<HTMLDivElement>(null);
+  const bottleImgRef = useRef<HTMLImageElement>(null);
   const metaOverlayRef = useRef<HTMLDivElement>(null);
   const portalGlowRef = useRef<HTMLDivElement>(null);
 
@@ -26,7 +28,6 @@ export const HeroScene: React.FC = () => {
   const addItem = useCartStore((s) => s.addItem);
   const navigate = useTransitionNavigate();
 
-  // Entrance + floating idle loop once preloader finishes
   useGSAP(
     () => {
       if (!preloaderDone) return;
@@ -47,28 +48,28 @@ export const HeroScene: React.FC = () => {
       intro
         .fromTo(
           bottleWrap,
-          { scale: 0.74, rotation: -6, opacity: 0, y: 36 },
+          { scale: 0.76, rotation: -6, opacity: 0, y: 32 },
           {
             scale: 1,
             rotation: 0,
             opacity: 1,
             y: 0,
-            duration: 1.15,
+            duration: 1.05,
             ease: 'power4.out',
             force3D: true,
           }
         )
         .fromTo(
           [leftWord, rightWord],
-          { y: 34, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.08, duration: 0.95, ease: 'power3.out' },
-          '-=0.88'
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.08, duration: 0.9, ease: 'power3.out' },
+          '-=0.82'
         )
         .fromTo(
           meta,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
-          '-=0.65'
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' },
+          '-=0.6'
         );
 
       const floatTween = gsap.to(bottleFloat, {
@@ -89,7 +90,7 @@ export const HeroScene: React.FC = () => {
     { scope: sectionRef, dependencies: [preloaderDone, tierProfile.reducedMotion] }
   );
 
-  // Scroll-driven pinned zoom-through + 3D wordmark scrub (reversible)
+  // Tightened scroll-driven zoom-through choreography (no dead blank gaps)
   useGSAP(
     () => {
       const section = sectionRef.current;
@@ -114,50 +115,50 @@ export const HeroScene: React.FC = () => {
         },
         (context) => {
           const { isDesktop } = context.conditions as { isDesktop: boolean };
-          const targetScale = isDesktop ? 3.45 : 2.6;
+          const targetScale = isDesktop ? 3.2 : 2.35;
 
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: section,
               start: 'top top',
-              end: isDesktop ? '+=165%' : '+=125%',
+              end: isDesktop ? '+=120%' : '+=90%',
               pin: true,
               anticipatePin: 1,
               scrub: tierProfile.scrubValue,
             },
           });
 
-          tl.to(meta, { opacity: 0, y: 20, duration: 0.22, ease: 'power1.in' }, 0);
+          tl.to(meta, { opacity: 0, y: 18, duration: 0.2, ease: 'power1.in' }, 0);
 
           if (wordmarkScene && tierProfile.tier !== 'low') {
             tl.to(
               wordmarkScene,
-              { rotateX: 12, scale: 1.08, duration: 0.5, ease: 'power2.inOut', force3D: true },
+              { rotateX: 11, scale: 1.08, duration: 0.5, ease: 'power2.inOut', force3D: true },
               0.04
             );
           }
 
           tl.to(
             leftWord,
-            { xPercent: -38, opacity: 0, duration: 0.55, ease: 'power2.in', force3D: true },
+            { xPercent: -36, opacity: 0, duration: 0.5, ease: 'power2.in', force3D: true },
             0.05
           )
             .to(
               rightWord,
-              { xPercent: 38, opacity: 0, duration: 0.55, ease: 'power2.in', force3D: true },
+              { xPercent: 36, opacity: 0, duration: 0.5, ease: 'power2.in', force3D: true },
               0.05
             )
-            .to(bgOcean, { opacity: 1, duration: 0.72, ease: 'none' }, 0.1)
+            .to(bgOcean, { opacity: 1, duration: 0.7, ease: 'none' }, 0.1)
             .to(
               mist,
-              { scale: 1.2, yPercent: -8, opacity: 0.48, duration: 1, ease: 'none', force3D: true },
+              { scale: 1.18, yPercent: -6, opacity: 0.5, duration: 1, ease: 'none', force3D: true },
               0
             );
 
           if (particles) {
             tl.to(
               particles,
-              { yPercent: -24, scale: 1.15, opacity: 0.75, duration: 1, ease: 'none', force3D: true },
+              { yPercent: -22, scale: 1.14, opacity: 0.72, duration: 1, ease: 'none', force3D: true },
               0
             );
           }
@@ -166,15 +167,15 @@ export const HeroScene: React.FC = () => {
             bottleWrap,
             {
               scale: targetScale,
-              yPercent: 5,
+              yPercent: 4,
               duration: 0.85,
               ease: 'power2.inOut',
               force3D: true,
             },
             0.05
           )
-            .to(portalGlow, { opacity: 0.88, scale: 1.45, duration: 0.52, ease: 'power2.in' }, 0.42)
-            .to(bottleWrap, { opacity: 0, duration: 0.25, ease: 'power1.in' }, 0.8);
+            .to(portalGlow, { opacity: 0.85, scale: 1.4, duration: 0.5, ease: 'power2.in' }, 0.4)
+            .to(bottleWrap, { opacity: 0, duration: 0.22, ease: 'power1.in' }, 0.82);
 
           return () => {
             ScrollTrigger.getAll().forEach((st) => {
@@ -234,21 +235,18 @@ export const HeroScene: React.FC = () => {
         </div>
       )}
 
-      {/* 3D-extruded KUNDAROMA wordmark behind the transparent bottle */}
-      <h1 className="sr-only">{BRAND_INFO.name} — {KADAL_PRODUCT.subtitle}</h1>
-      <Wordmark3D
-        leftRef={leftWordRef}
-        rightRef={rightWordRef}
-        sceneRef={wordmarkSceneRef}
-      />
+      <h1 className="sr-only">
+        {BRAND_INFO.name} — {KADAL_PRODUCT.subtitle}
+      </h1>
+      <Wordmark3D leftRef={leftWordRef} rightRef={rightWordRef} sceneRef={wordmarkSceneRef} />
 
-      {/* Transparent Kadal bottle IN FRONT of the 3D wordmark */}
       <div
         ref={bottleWrapRef}
         className="pointer-events-none absolute z-20 flex items-center justify-center will-change-transform"
       >
         <div ref={bottleFloatRef} className="will-change-transform">
           <img
+            ref={bottleImgRef}
             src={KADAL_PRODUCT.image}
             srcSet={KADAL_PRODUCT.srcSet}
             sizes="(max-width: 640px) 60vw, 420px"
@@ -262,29 +260,12 @@ export const HeroScene: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom editorial bar with Founder signature + magnetic CTAs */}
       <div
         ref={metaOverlayRef}
         className="absolute bottom-5 left-0 right-0 z-30 mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 pb-[env(safe-area-inset-bottom)] sm:bottom-9 sm:flex-row sm:items-end sm:px-10"
       >
         <div className="flex flex-col items-center gap-2.5 sm:items-start">
-          <button
-            type="button"
-            onClick={() => navigate('/about')}
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#E9DCC6]/20 bg-[#050B14]/70 py-1 pl-1.5 pr-4 backdrop-blur-md transition-colors hover:border-[#D9A55B]/60"
-          >
-            <img
-              src={BRAND_INFO.founderSareeCutout}
-              alt={BRAND_INFO.founder}
-              width={40}
-              height={40}
-              className="h-8 w-8 rounded-full bg-[#0E3A47]/60 object-cover object-top"
-            />
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#E9DCC6]">
-              Created by <strong className="font-semibold text-[#D9A55B]">{BRAND_INFO.founder}</strong>
-            </span>
-          </button>
-
+          <FounderBadge onClick={(e) => navigate('/about', { event: e })} />
           <p className="max-w-sm text-center text-xs leading-relaxed text-[#E9DCC6]/80 sm:text-left sm:text-sm">
             {KADAL_PRODUCT.description}
           </p>
@@ -303,7 +284,13 @@ export const HeroScene: React.FC = () => {
           <Magnetic>
             <button
               type="button"
-              onClick={() => navigate('/buy-now/kadal')}
+              onClick={(e) =>
+                navigate('/buy-now/kadal', {
+                  event: e,
+                  productEl: bottleImgRef.current,
+                  productImage: KADAL_PRODUCT.image,
+                })
+              }
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#E9DCC6]/30 bg-[#050B14]/65 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#F6F1E7] backdrop-blur-md transition-colors hover:border-[#D9A55B]"
             >
               Explore Kadal <ArrowDownRight className="h-3.5 w-3.5 text-[#D9A55B]" />

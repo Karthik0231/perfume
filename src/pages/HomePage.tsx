@@ -5,7 +5,6 @@ import { HeroScene } from '@/sections/HeroScene';
 import { StorySection } from '@/sections/StorySection';
 import { NotesJourneySection } from '@/sections/NotesJourneySection';
 import { ProductShowcaseSection } from '@/sections/ProductShowcaseSection';
-import { BestForSection } from '@/sections/BestForSection';
 import { FounderSection } from '@/sections/FounderSection';
 
 const HomePage: React.FC = () => {
@@ -41,7 +40,6 @@ const HomePage: React.FC = () => {
       <StorySection />
       <NotesJourneySection />
       <ProductShowcaseSection />
-      <BestForSection />
       <FounderSection />
     </>
   );

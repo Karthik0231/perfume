@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowUpRight, Search, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import { BRAND_INFO, PRODUCTS } from '@/data/brand';
 import { SplitReveal } from '@/components/SplitReveal';
 import { Magnetic } from '@/components/Magnetic';
@@ -55,11 +55,10 @@ const ShopPage: React.FC = () => {
                   key={tab}
                   type="button"
                   onClick={() => setNoteFilter(tab)}
-                  className={`min-h-[44px] rounded-full px-5 text-xs uppercase tracking-[0.18em] transition-colors ${
-                    noteFilter === tab
-                      ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
-                      : 'border border-white/15 text-[#E9DCC6]/80 hover:border-[#D9A55B]/50'
-                  }`}
+                  className={`min-h-[44px] rounded-full px-5 text-xs uppercase tracking-[0.18em] transition-colors ${noteFilter === tab
+                    ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
+                    : 'border border-white/15 text-[#E9DCC6]/80 hover:border-[#D9A55B]/50'
+                    }`}
                 >
                   {tab === 'all' ? 'All Scents' : `${tab} Notes`}
                 </button>
@@ -89,7 +88,14 @@ const ShopPage: React.FC = () => {
                   className="grid items-center gap-10 lg:grid-cols-12"
                 >
                   <div
-                    onClick={() => navigate(`/buy-now/${product.slug}`)}
+                    onClick={(e) => {
+                      const img = e.currentTarget.querySelector('img');
+                      navigate(`/buy-now/${product.slug}`, {
+                        event: e,
+                        productEl: img,
+                        productImage: product.image,
+                      });
+                    }}
                     data-cursor="View"
                     className="relative flex cursor-pointer items-center justify-center rounded-[2.25rem] bg-gradient-to-b from-[#0E3A47]/35 to-[#050B14] p-8 lg:col-span-5"
                   >
@@ -143,8 +149,8 @@ const ShopPage: React.FC = () => {
                       <span className="text-base text-white/40 line-through">
                         {product.currency} {product.originalPrice}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">
-                        <Sparkles className="h-3.5 w-3.5 text-[#D9A55B]" /> Cruelty Free
+                      <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#D9A55B]" /> Cruelty Free
                       </span>
                     </div>
 

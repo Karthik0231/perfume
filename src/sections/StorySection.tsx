@@ -33,7 +33,7 @@ export const StorySection: React.FC = () => {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: tierProfile.enablePins ? '+=185%' : 'bottom bottom',
+          end: tierProfile.enablePins ? '+=105%' : 'bottom bottom',
           pin: tierProfile.enablePins,
           anticipatePin: 1,
           scrub: tierProfile.scrubValue,

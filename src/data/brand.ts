@@ -53,12 +53,15 @@ export const BRAND_INFO = {
   logoMark: '/assets/logo-mark.webp',
   logoMarkFallback: '/assets/logo-mark.png',
   founder: 'Sushmitha Saligrama',
-  founderCutout: '/assets/founder-sushmitha-cutout.webp',
-  founderCutoutSrcSet:
-    '/assets/founder-sushmitha-cutout-480.webp 480w, /assets/founder-sushmitha-cutout-960.webp 960w, /assets/founder-sushmitha-cutout.webp 1372w',
-  founderSareeCutout: '/assets/founder-sushmitha-saree-cutout.webp',
-  founderSareeEditorial: '/assets/founder-sushmitha-editorial.webp',
-  founderCasualEditorial: '/assets/founder-sushmitha-casual-full.webp',
+  founderStudio: '/assets/founder-real-3.webp',
+  founderStudioSrcSet:
+    '/assets/founder-real-3-480.webp 480w, /assets/founder-real-3-960.webp 960w, /assets/founder-real-3.webp 1278w',
+  founderSareeEditorial: '/assets/founder-real-2.webp',
+  founderSareeEditorialSrcSet:
+    '/assets/founder-real-2-480.webp 480w, /assets/founder-real-2-960.webp 960w, /assets/founder-real-2.webp 1270w',
+  founderCasualEditorial: '/assets/founder-real-1.webp',
+  founderCasualEditorialSrcSet:
+    '/assets/founder-real-1-480.webp 480w, /assets/founder-real-1-960.webp 960w, /assets/founder-real-1.webp 1287w',
   title: 'Kundaroma – Luxury Perfumes & Attars | Sushmitha Saligrama',
   tagline: 'Find Your Signature Scent – KUNDAROMA',
   searchPlaceholder: 'Search perfumes, brands, notes & collections',
@@ -75,7 +78,7 @@ export const BRAND_INFO = {
   paymentsText: 'We accept Payments from Razorpay',
   paymentsBadge: 'Secured Payment Gateways',
   copyright: '© 2026 Kundaroma. All rights reserved.',
-  credit: 'Designed by GreyCrust',
+  credit: 'Designed by SKQuantum',
   authTagline: 'Secure Login · Kundaroma Style UI',
 };
 

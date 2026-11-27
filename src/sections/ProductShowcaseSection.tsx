@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap } from '@/lib/animations/gsapConfig';
 import { KADAL_PRODUCT, PRODUCTS } from '@/data/brand';
@@ -7,12 +7,15 @@ import { useCartStore } from '@/store/useCartStore';
 import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
 import { Magnetic } from '@/components/Magnetic';
 import { SplitReveal } from '@/components/SplitReveal';
+import { AsyncActionContent } from '@/components/transitions/BrandLoader';
 
 /**
  * Compact, breathable home product spotlight for Kadal (+ slim row when more scents launch).
  */
 export const ProductShowcaseSection: React.FC = () => {
   const bottleTiltRef = useRef<HTMLDivElement>(null);
+  const bottleImgRef = useRef<HTMLImageElement>(null);
+  const [cartFeedback, setCartFeedback] = useState<'idle' | 'success'>('idle');
   const tierProfile = useUIStore((s) => s.tierProfile);
   const addItem = useCartStore((s) => s.addItem);
   const navigate = useTransitionNavigate();
@@ -71,7 +74,13 @@ export const ProductShowcaseSection: React.FC = () => {
         {/* Clean single-product spotlight */}
         <article className="grid items-center gap-10 lg:grid-cols-12">
           <div
-            onClick={() => navigate(`/buy-now/${featured.slug}`)}
+            onClick={(e) =>
+              navigate(`/buy-now/${featured.slug}`, {
+                event: e,
+                productEl: bottleImgRef.current,
+                productImage: featured.image,
+              })
+            }
             onMouseMove={handleTiltMove}
             onMouseLeave={handleTiltLeave}
             data-cursor="View"
@@ -83,6 +92,7 @@ export const ProductShowcaseSection: React.FC = () => {
             />
             <div ref={bottleTiltRef} className="relative z-10 will-change-transform">
               <img
+                ref={bottleImgRef}
                 src={featured.image}
                 srcSet={featured.srcSet}
                 sizes="(max-width: 640px) 60vw, 340px"
@@ -120,16 +130,26 @@ export const ProductShowcaseSection: React.FC = () => {
               <Magnetic>
                 <button
                   type="button"
-                  onClick={() => addItem(featured, 1)}
+                  onClick={() => {
+                    addItem(featured, 1);
+                    setCartFeedback('success');
+                    window.setTimeout(() => setCartFeedback('idle'), 900);
+                  }}
                   className="min-h-[46px] rounded-full bg-[#D9A55B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-transform hover:scale-[1.03]"
                 >
-                  Add to Cart
+                  <AsyncActionContent state={cartFeedback} idleLabel="Add to Cart" />
                 </button>
               </Magnetic>
               <Magnetic>
                 <button
                   type="button"
-                  onClick={() => navigate(`/buy-now/${featured.slug}`)}
+                  onClick={(e) =>
+                    navigate(`/buy-now/${featured.slug}`, {
+                      event: e,
+                      productEl: bottleImgRef.current,
+                      productImage: featured.image,
+                    })
+                  }
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#E9DCC6]/30 px-7 py-3 text-xs uppercase tracking-[0.22em] text-[#F6F1E7] hover:border-[#D9A55B]"
                 >
                   View <ArrowUpRight className="h-4 w-4 text-[#D9A55B]" />

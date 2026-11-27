@@ -1,14 +1,26 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
+import { gsap } from '@/lib/animations/gsapConfig';
 import { BLOG_POSTS, BRAND_INFO, PRODUCTS } from '@/data/brand';
 import { useUIStore } from '@/store/useUIStore';
 import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
 
 export const SearchModal: React.FC = () => {
+  const boxRef = useRef<HTMLDivElement>(null);
   const searchOpen = useUIStore((s) => s.searchOpen);
   const setSearchOpen = useUIStore((s) => s.setSearchOpen);
   const navigate = useTransitionNavigate();
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (searchOpen && boxRef.current) {
+      gsap.fromTo(
+        boxRef.current,
+        { clipPath: 'circle(0% at 88% 4%)', opacity: 0.5 },
+        { clipPath: 'circle(150% at 88% 4%)', opacity: 1, duration: 0.45, ease: 'power3.out' }
+      );
+    }
+  }, [searchOpen]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -54,7 +66,10 @@ export const SearchModal: React.FC = () => {
         if (e.target === e.currentTarget) setSearchOpen(false);
       }}
     >
-      <div className="glass-ui w-full max-w-2xl rounded-3xl border border-[#E9DCC6]/20 bg-[#050B14]/95 p-6 shadow-2xl">
+      <div
+        ref={boxRef}
+        className="glass-ui w-full max-w-2xl rounded-3xl border border-[#E9DCC6]/20 bg-[#050B14]/95 p-6 shadow-2xl"
+      >
         <div className="flex items-center gap-3 border-b border-white/10 pb-4">
           <Search className="h-5 w-5 text-[#D9A55B]" />
           <input

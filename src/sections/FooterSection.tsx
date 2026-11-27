@@ -7,6 +7,8 @@ import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCartStore } from '@/store/useCartStore';
 import { Magnetic } from '@/components/Magnetic';
+import { Wordmark3D } from '@/components/Wordmark3D';
+import { AsyncActionContent } from '@/components/transitions/BrandLoader';
 
 export const FooterSection: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
@@ -87,17 +89,20 @@ export const FooterSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D9A55B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#050B14]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D9A55B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#050B14]"
                 >
-                  Sign Up <ArrowRight className="h-3.5 w-3.5" />
+                  <AsyncActionContent
+                    state={status === 'loading' ? 'loading' : status === 'success' ? 'success' : 'idle'}
+                    idleLabel="Sign Up"
+                  />
+                  {status === 'idle' && <ArrowRight className="h-3.5 w-3.5" />}
                 </button>
               </Magnetic>
             </div>
             {msg && (
               <p
-                className={`mt-2 text-xs ${
-                  status === 'error' ? 'text-red-300' : 'text-[#A3C4C7]'
-                }`}
+                className={`mt-2 text-xs ${status === 'error' ? 'text-red-300' : 'text-[#A3C4C7]'
+                  }`}
               >
                 {msg}
               </p>
@@ -184,7 +189,7 @@ export const FooterSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Giant Reveal Wordmark + Real Logo */}
+        {/* Giant 3D Reveal Wordmark + Real Logo */}
         <div
           ref={wordmarkRef}
           className="flex flex-col items-center overflow-hidden border-t border-white/10 pt-10 text-center"
@@ -196,11 +201,9 @@ export const FooterSection: React.FC = () => {
             height={92}
             loading="lazy"
             decoding="async"
-            className="mb-4 h-12 w-auto object-contain opacity-90 sm:h-16"
+            className="mb-6 h-12 w-auto object-contain opacity-90 sm:h-16"
           />
-          <p className="font-editorial fluid-display select-none font-light uppercase tracking-tight text-[#E9DCC6]/[0.12]">
-            {BRAND_INFO.name}
-          </p>
+          <Wordmark3D variant="footer" />
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-[#A3C4C7]/70 sm:flex-row">

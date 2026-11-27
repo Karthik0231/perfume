@@ -6,6 +6,7 @@ interface Wordmark3DProps {
   leftRef?: React.RefObject<HTMLDivElement>;
   rightRef?: React.RefObject<HTMLDivElement>;
   sceneRef?: React.RefObject<HTMLDivElement>;
+  variant?: 'hero' | 'footer';
 }
 
 const EXTRUSION_COUNT = 14;
@@ -13,9 +14,13 @@ const EXTRUSION_COUNT = 14;
 /**
  * Sculpted 3D-extruded "KUNDAROMA" wordmark built with 14 CSS 3D translateZ layers
  * shaded from warm sand/gold highlight on the face into deep ocean teal & navy depth.
- * Desktop uses gsap.quickTo pointer tilt; mobile uses gentle sway + gyroscope.
  */
-export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, sceneRef }) => {
+export const Wordmark3D: React.FC<Wordmark3DProps> = ({
+  leftRef,
+  rightRef,
+  sceneRef,
+  variant = 'hero',
+}) => {
   const internalRef = useRef<HTMLDivElement>(null);
   const tiltRef = sceneRef || internalRef;
   const { tier, isTouch, reducedMotion } = useUIStore((s) => s.tierProfile);
@@ -34,13 +39,13 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
         const onMove = (e: MouseEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
-          rotYTo(nx * 16);
-          rotXTo(-ny * 10);
+          rotYTo(nx * (variant === 'footer' ? 10 : 16));
+          rotXTo(-ny * (variant === 'footer' ? 6 : 10));
         };
 
         window.addEventListener('mousemove', onMove, { passive: true });
         return () => window.removeEventListener('mousemove', onMove);
-      } else {
+      } else if (variant === 'hero') {
         const sway = gsap.to(target, {
           rotateY: 6,
           rotateX: 2.5,
@@ -52,13 +57,12 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
         return () => sway.kill();
       }
     },
-    { scope: tiltRef, dependencies: [tier, isTouch, reducedMotion] }
+    { scope: tiltRef, dependencies: [tier, isTouch, reducedMotion, variant] }
   );
 
-  // Mobile gyroscope subtle tilt when supported
   useEffect(() => {
     const target = tiltRef.current;
-    if (!target || !isTouch || reducedMotion || tier === 'low') return;
+    if (!target || !isTouch || reducedMotion || tier === 'low' || variant !== 'hero') return;
 
     const onOrient = (e: DeviceOrientationEvent) => {
       if (e.gamma == null || e.beta == null) return;
@@ -69,14 +73,19 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
 
     window.addEventListener('deviceorientation', onOrient, { passive: true });
     return () => window.removeEventListener('deviceorientation', onOrient);
-  }, [isTouch, reducedMotion, tier, tiltRef]);
+  }, [isTouch, reducedMotion, tier, tiltRef, variant]);
 
   const getLayerColor = (i: number) => {
     if (i === 0) return undefined;
-    if (i <= 3) return 'rgba(217, 165, 91, 0.52)';
+    if (i <= 3) return variant === 'footer' ? 'rgba(217, 165, 91, 0.32)' : 'rgba(217, 165, 91, 0.52)';
     if (i <= 8) return 'rgba(14, 58, 71, 0.72)';
-    return 'rgba(5, 11, 20, 0.88)';
+    return 'rgba(5, 11, 20, 0.9)';
   };
+
+  const leftFaceClass =
+    variant === 'footer' ? 'relative z-20 text-[#E9DCC6]/40' : 'relative z-20 text-[#E9DCC6]';
+  const rightFaceClass =
+    variant === 'footer' ? 'relative z-20 text-[#D9A55B]/45' : 'relative z-20 text-[#D9A55B]';
 
   return (
     <div
@@ -89,7 +98,6 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
         className="relative flex items-center justify-center will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
-        {/* Left Half: KUNDA */}
         <div
           ref={leftRef}
           className="relative will-change-transform"
@@ -103,7 +111,7 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
                 key={`L-${i}`}
                 aria-hidden={!isFront}
                 className={`block font-editorial fluid-display font-light uppercase ${
-                  isFront ? 'relative z-20 text-[#E9DCC6]' : 'pointer-events-none absolute inset-0 z-10'
+                  isFront ? leftFaceClass : 'pointer-events-none absolute inset-0 z-10'
                 }`}
                 style={{
                   transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
@@ -117,7 +125,6 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
           })}
         </div>
 
-        {/* Right Half: ROMA */}
         <div
           ref={rightRef}
           className="relative will-change-transform"
@@ -131,7 +138,7 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
                 key={`R-${i}`}
                 aria-hidden={!isFront}
                 className={`block font-editorial fluid-display font-light italic uppercase ${
-                  isFront ? 'relative z-20 text-[#D9A55B]' : 'pointer-events-none absolute inset-0 z-10'
+                  isFront ? rightFaceClass : 'pointer-events-none absolute inset-0 z-10'
                 }`}
                 style={{
                   transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
@@ -145,7 +152,6 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, scene
           })}
         </div>
 
-        {/* Ground shadow / caustic reflection */}
         {layers > 1 && (
           <div
             aria-hidden="true"

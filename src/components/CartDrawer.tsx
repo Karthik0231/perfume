@@ -6,6 +6,7 @@ import { useUIStore } from '@/store/useUIStore';
 import { BRAND_INFO } from '@/data/brand';
 import { orderService, type OrderRecord } from '@/services/orderService';
 import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
+import { AsyncActionContent } from '@/components/transitions/BrandLoader';
 
 export const CartDrawer: React.FC = () => {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -228,11 +229,10 @@ export const CartDrawer: React.FC = () => {
                     key={m.value}
                     type="button"
                     onClick={() => setPaymentMethod(m.value)}
-                    className={`rounded-lg border px-2 py-2 text-[11px] font-medium transition-colors ${
-                      paymentMethod === m.value
-                        ? 'border-[#D9A55B] bg-[#D9A55B]/15 text-[#F6F1E7]'
-                        : 'border-white/10 text-[#E9DCC6]/60 hover:border-white/25'
-                    }`}
+                    className={`rounded-lg border px-2 py-2 text-[11px] font-medium transition-colors ${paymentMethod === m.value
+                      ? 'border-[#D9A55B] bg-[#D9A55B]/15 text-[#F6F1E7]'
+                      : 'border-white/10 text-[#E9DCC6]/60 hover:border-white/25'
+                      }`}
                   >
                     {m.label}
                   </button>
@@ -249,9 +249,12 @@ export const CartDrawer: React.FC = () => {
               type="button"
               disabled={checkingOut}
               onClick={handleCheckout}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D9A55B] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-transform hover:scale-[1.01] disabled:opacity-60"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#D9A55B] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-transform hover:scale-[1.01] disabled:opacity-60"
             >
-              {checkingOut ? 'Connecting Razorpay...' : 'Buy Now · Pay via Razorpay'}
+              <AsyncActionContent
+                state={checkingOut ? 'loading' : 'idle'}
+                idleLabel="Buy Now · Pay via Razorpay"
+              />
             </button>
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-[#A3C4C7]/75">

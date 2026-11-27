@@ -5,15 +5,20 @@ import { useUIStore } from '@/store/useUIStore';
 
 const PRELOAD_ASSETS = [
   '/assets/logo-full.webp',
+  '/assets/logo-mark.webp',
   '/assets/bottle-kadal.webp',
   '/assets/hero-ocean-mist.webp',
 ];
 
+const RING_RADIUS = 58;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
 export const Preloader: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const emblemRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
-  const bottleRef = useRef<HTMLImageElement>(null);
-  const curtainRef = useRef<HTMLDivElement>(null);
+  const topCurtainRef = useRef<HTMLDivElement>(null);
+  const bottomCurtainRef = useRef<HTMLDivElement>(null);
 
   const [progress, setProgress] = useState(0);
   const [assetsReady, setAssetsReady] = useState(false);
@@ -32,7 +37,7 @@ export const Preloader: React.FC = () => {
     const updateTween = (target: number) => {
       gsap.to(proxy, {
         val: target,
-        duration: 0.4,
+        duration: 0.35,
         ease: 'power2.out',
         onUpdate: () => setProgress(Math.round(proxy.val)),
         onComplete: () => {
@@ -62,29 +67,37 @@ export const Preloader: React.FC = () => {
   useGSAP(
     () => {
       if (preloaderDone || reducedMotion) return;
+      if (emblemRef.current) {
+        gsap.fromTo(
+          emblemRef.current,
+          { scale: 0.85, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.65, ease: 'power3.out' }
+        );
+      }
       if (logoRef.current) {
         gsap.fromTo(
           logoRef.current,
-          { opacity: 0, y: 18, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'power3.out' }
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.65, delay: 0.15, ease: 'power3.out' }
         );
       }
     },
     { scope: rootRef, dependencies: [preloaderDone, reducedMotion] }
   );
 
+  // Split coastal curtains cleanly on 100% completion
   useGSAP(
     () => {
       if (!assetsReady || preloaderDone) return;
       const root = rootRef.current;
-      const bottle = bottleRef.current;
-      const curtain = curtainRef.current;
+      const topC = topCurtainRef.current;
+      const botC = bottomCurtainRef.current;
       if (!root) return;
 
       if (reducedMotion) {
         gsap.to(root, {
           opacity: 0,
-          duration: 0.3,
+          duration: 0.25,
           onComplete: () => setPreloaderDone(true),
         });
         return;
@@ -94,83 +107,93 @@ export const Preloader: React.FC = () => {
         onComplete: () => setPreloaderDone(true),
       });
 
-      if (bottle) {
-        tl.fromTo(
-          bottle,
-          { y: 70, opacity: 0, scale: 0.85 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' }
-        );
-      }
-
-      tl.to(logoRef.current, { opacity: 0.35, y: -10, duration: 0.45 }, '-=0.3');
-
-      if (curtain) {
-        tl.to(curtain, {
-          yPercent: -100,
-          duration: 0.82,
-          ease: 'power4.inOut',
-        });
-      }
-
-      tl.to(
-        root,
-        {
-          opacity: 0,
-          duration: 0.35,
-          ease: 'power2.out',
-        },
-        '-=0.3'
-      );
+      tl.to([emblemRef.current, logoRef.current], {
+        scale: 1.04,
+        opacity: 0,
+        duration: 0.32,
+        ease: 'power2.in',
+      })
+        .to(
+          topC,
+          { yPercent: -100, duration: 0.62, ease: 'power4.inOut', force3D: true },
+          '-=0.05'
+        )
+        .to(
+          botC,
+          { yPercent: 100, duration: 0.62, ease: 'power4.inOut', force3D: true },
+          '<'
+        )
+        .to(root, { opacity: 0, duration: 0.15 }, '-=0.15');
     },
     { scope: rootRef, dependencies: [assetsReady, preloaderDone, reducedMotion] }
   );
 
   if (preloaderDone) return null;
 
+  const dashOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
+
   return (
     <div
       ref={rootRef}
       role="status"
       aria-label="Loading Kundaroma experience"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#050B14] px-6 text-[#F6F1E7]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-transparent px-6 text-[#F6F1E7]"
     >
+      {/* Dual split curtains */}
       <div
-        ref={curtainRef}
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E3A47]/40 via-[#050B14] to-[#050B14]"
+        ref={topCurtainRef}
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#050B14] to-[#071D26] will-change-transform"
+      />
+      <div
+        ref={bottomCurtainRef}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050B14] to-[#071D26] will-change-transform"
       />
 
       <div className="relative z-10 flex flex-col items-center text-center">
+        {/* Orbital progress gauge */}
+        <div ref={emblemRef} className="relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
+          <svg className="h-full w-full -rotate-90" viewBox="0 0 132 132">
+            <circle
+              cx="66"
+              cy="66"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="rgba(233, 220, 198, 0.14)"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx="66"
+              cy="66"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="#D9A55B"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={RING_CIRCUMFERENCE}
+              strokeDashoffset={dashOffset}
+              className="transition-[stroke-dashoffset] duration-200"
+            />
+          </svg>
+          <span className="font-editorial absolute text-xl tabular-nums text-[#F6F1E7] sm:text-2xl">
+            {progress}%
+          </span>
+        </div>
+
         <img
           ref={logoRef}
           src={BRAND_INFO.logoFull}
           alt="Kundaroma by Sushmitha Saligrama"
           width={321}
           height={92}
-          className="h-14 w-auto object-contain sm:h-20"
+          className="mt-7 h-12 w-auto object-contain sm:h-16"
         />
 
-        <div className="relative mt-8 h-36 w-28 sm:h-44 sm:w-32">
-          <img
-            ref={bottleRef}
-            src="/assets/bottle-kadal.webp"
-            alt="Kadal bottle preview"
-            width={896}
-            height={1200}
-            className="h-full w-full object-contain opacity-0 will-change-transform"
-          />
-        </div>
-      </div>
-
-      <div className="relative z-10 mt-10 flex w-full max-w-xs flex-col items-center gap-2">
-        <div className="h-[1px] w-full overflow-hidden bg-white/15">
-          <div
-            className="h-full bg-[#D9A55B] transition-all duration-200"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <div className="flex w-full justify-between text-[11px] uppercase tracking-[0.26em] text-[#A3C4C7]">
-          <span>Soul of the Coast</span>
-          <span className="tabular-nums text-[#F6F1E7]">{progress}%</span>
+        <div className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#A3C4C7]">
+          <span>Top</span>
+          <span className="h-1 w-1 rounded-full bg-[#D9A55B]" />
+          <span>Heart</span>
+          <span className="h-1 w-1 rounded-full bg-[#D9A55B]" />
+          <span>Base</span>
         </div>
       </div>
     </div>

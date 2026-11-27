@@ -30,7 +30,7 @@ const AboutPage: React.FC = () => {
           <div className="mt-14 grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <ParallaxImage
-                src={BRAND_INFO.founderSareeEditorial}
+                src={BRAND_INFO.founderStudio}
                 alt={`${BRAND_INFO.founder} — Kundaroma`}
                 aspect="aspect-[4/3]"
                 className="rounded-[2.5rem]"
@@ -68,12 +68,18 @@ const AboutPage: React.FC = () => {
                 {BRAND_INFO.chemistryLine}
               </p>
             </div>
-            <div className="lg:col-span-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+              <ParallaxImage
+                src={BRAND_INFO.founderSareeEditorial}
+                alt={`${BRAND_INFO.founder} in silk saree`}
+                aspect="aspect-[4/3]"
+                className="rounded-[2rem]"
+              />
               <ParallaxImage
                 src={BRAND_INFO.founderCasualEditorial}
                 alt={`${BRAND_INFO.founder} in studio`}
                 aspect="aspect-[4/3]"
-                className="rounded-[2.5rem]"
+                className="rounded-[2rem]"
               />
             </div>
           </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
-import { Check, Minus, Plus, Sparkles } from 'lucide-react';
+import { Check, Minus, Plus } from 'lucide-react';
 import { KADAL_PRODUCT, PRODUCTS } from '@/data/brand';
 import { useCartStore } from '@/store/useCartStore';
 import { SplitReveal } from '@/components/SplitReveal';
@@ -43,6 +43,7 @@ const ProductPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[2.25rem] bg-gradient-to-b from-[#0E3A47]/40 to-[#050B14] p-8">
               <img
+                data-shared-bottle
                 src={selectedImage}
                 alt={product.subtitle}
                 className="h-full max-h-[500px] w-full object-contain"
@@ -55,11 +56,10 @@ const ProductPage: React.FC = () => {
                   type="button"
                   onClick={() => setSelectedImage(img)}
                   aria-label={`Select gallery image ${i + 1}`}
-                  className={`h-20 w-20 overflow-hidden rounded-2xl border p-1 transition-colors ${
-                    selectedImage === img
-                      ? 'border-[#D9A55B] bg-[#0E3A47]/40'
-                      : 'border-white/10 bg-white/[0.02]'
-                  }`}
+                  className={`h-20 w-20 overflow-hidden rounded-2xl border p-1 transition-colors ${selectedImage === img
+                    ? 'border-[#D9A55B] bg-[#0E3A47]/40'
+                    : 'border-white/10 bg-white/[0.02]'
+                    }`}
                 >
                   <img
                     src={img}
@@ -201,9 +201,9 @@ const ProductPage: React.FC = () => {
                   {product.badges.map((b) => (
                     <span
                       key={b}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs"
                     >
-                      <Sparkles className="h-3 w-3 text-[#D9A55B]" /> {b}
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#D9A55B]" /> {b}
                     </span>
                   ))}
                 </div>
