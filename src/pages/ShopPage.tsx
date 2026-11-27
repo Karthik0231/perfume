@@ -1,0 +1,182 @@
+import React, { useMemo, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { ArrowUpRight, Search, Sparkles } from 'lucide-react';
+import { BRAND_INFO, PRODUCTS } from '@/data/brand';
+import { SplitReveal } from '@/components/SplitReveal';
+import { Magnetic } from '@/components/Magnetic';
+import { useCartStore } from '@/store/useCartStore';
+import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
+
+const ShopPage: React.FC = () => {
+  const addItem = useCartStore((s) => s.addItem);
+  const navigate = useTransitionNavigate();
+  const [query, setQuery] = useState('');
+  const [noteFilter, setNoteFilter] = useState<'all' | 'top' | 'middle' | 'base'>('all');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PRODUCTS.filter((p) => {
+      const notesPool =
+        noteFilter === 'all'
+          ? [...p.notes.top, ...p.notes.middle, ...p.notes.base]
+          : p.notes[noteFilter];
+      if (!q) return true;
+      return `${p.name} ${p.subtitle} ${p.description} ${notesPool.join(' ')}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [query, noteFilter]);
+
+  return (
+    <>
+      <Helmet>
+        <title>Shop Perfumes &amp; Attars | Kundaroma</title>
+        <meta
+          name="description"
+          content="Shop Kundaroma coastal fragrances. Explore Kadal Eau De Perfum 50ml."
+        />
+      </Helmet>
+
+      <section className="relative min-h-[100svh] bg-[#050B14] px-5 pb-24 pt-32 sm:px-12 sm:pt-36">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">
+            {BRAND_INFO.tagline}
+          </p>
+          <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4 text-[#F6F1E7]">
+            {BRAND_INFO.shopBannerTitle}{' '}
+            <span className="italic text-[#D9A55B]">{BRAND_INFO.shopBannerSub}</span>
+          </SplitReveal>
+
+          {/* Compact Filter & Search Bar */}
+          <div className="mt-10 flex flex-col justify-between gap-4 border-y border-white/10 py-5 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap gap-2">
+              {(['all', 'top', 'middle', 'base'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setNoteFilter(tab)}
+                  className={`min-h-[44px] rounded-full px-5 text-xs uppercase tracking-[0.18em] transition-colors ${
+                    noteFilter === tab
+                      ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
+                      : 'border border-white/15 text-[#E9DCC6]/80 hover:border-[#D9A55B]/50'
+                  }`}
+                >
+                  {tab === 'all' ? 'All Scents' : `${tab} Notes`}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative w-full sm:max-w-xs">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A3C4C7]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search notes, name..."
+                aria-label="Filter perfumes"
+                className="min-h-[44px] w-full rounded-full border border-white/15 bg-white/[0.04] pl-11 pr-4 text-sm text-[#F6F1E7] placeholder:text-white/40 focus:border-[#D9A55B] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="mt-14 space-y-16">
+            {filtered.length === 0 ? (
+              <p className="text-sm text-[#A3C4C7]">No fragrances matched your filter.</p>
+            ) : (
+              filtered.map((product) => (
+                <article
+                  key={product.slug}
+                  className="grid items-center gap-10 lg:grid-cols-12"
+                >
+                  <div
+                    onClick={() => navigate(`/buy-now/${product.slug}`)}
+                    data-cursor="View"
+                    className="relative flex cursor-pointer items-center justify-center rounded-[2.25rem] bg-gradient-to-b from-[#0E3A47]/35 to-[#050B14] p-8 lg:col-span-5"
+                  >
+                    <img
+                      src={product.image}
+                      srcSet={product.srcSet}
+                      sizes="(max-width: 640px) 70vw, 320px"
+                      alt={product.subtitle}
+                      width={896}
+                      height={1200}
+                      className="h-[320px] w-auto object-contain transition-transform duration-700 hover:scale-105 sm:h-[400px]"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <div className="flex items-center gap-3">
+                      <span className="rounded-full border border-[#D9A55B]/45 bg-[#D9A55B]/10 px-3.5 py-1 text-[11px] uppercase tracking-[0.2em] text-[#D9A55B]">
+                        {product.discountLabel}
+                      </span>
+                      <span className="text-xs uppercase tracking-[0.2em] text-[#A3C4C7]">
+                        In Stock · {product.weight}
+                      </span>
+                    </div>
+
+                    <h2 className="font-editorial fluid-h2 mt-3 text-[#F6F1E7]">
+                      {product.name}
+                    </h2>
+                    <p className="mt-1 text-sm text-[#A3C4C7]">{product.subtitle}</p>
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-[#E9DCC6]/85">
+                      {product.whatItSmellsLike}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {(noteFilter === 'all'
+                        ? [...product.notes.top, ...product.notes.middle, ...product.notes.base]
+                        : product.notes[noteFilter]
+                      ).map((note) => (
+                        <span
+                          key={note}
+                          className="rounded-full border border-white/15 px-3 py-1 text-xs text-[#E9DCC6]/80"
+                        >
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                      <span className="font-editorial text-4xl text-[#D9A55B]">
+                        {product.currency} {product.price}
+                      </span>
+                      <span className="text-base text-white/40 line-through">
+                        {product.currency} {product.originalPrice}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">
+                        <Sparkles className="h-3.5 w-3.5 text-[#D9A55B]" /> Cruelty Free
+                      </span>
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap gap-3.5">
+                      <Magnetic>
+                        <button
+                          type="button"
+                          onClick={() => addItem(product, 1)}
+                          className="min-h-[46px] rounded-full bg-[#D9A55B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
+                        >
+                          Add to Cart
+                        </button>
+                      </Magnetic>
+                      <Magnetic>
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/buy-now/${product.slug}`)}
+                          className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#E9DCC6]/35 px-7 py-3 text-xs uppercase tracking-[0.22em] text-[#F6F1E7] hover:border-[#D9A55B]"
+                        >
+                          View Details <ArrowUpRight className="h-4 w-4 text-[#D9A55B]" />
+                        </button>
+                      </Magnetic>
+                    </div>
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default ShopPage;

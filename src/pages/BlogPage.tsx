@@ -1,0 +1,84 @@
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { ArrowRight } from 'lucide-react';
+import { BLOG_POSTS } from '@/data/brand';
+import { SplitReveal } from '@/components/SplitReveal';
+import { ParallaxImage } from '@/components/ParallaxImage';
+
+const BlogPage: React.FC = () => {
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(BLOG_POSTS[0].slug);
+
+  return (
+    <>
+      <Helmet>
+        <title>Fragrance Stories &amp; Tips | Kundaroma Blog</title>
+        <meta
+          name="description"
+          content="Coastal fragrance stories, scent rituals, and notes insights from Kundaroma."
+        />
+      </Helmet>
+
+      <section className="min-h-screen bg-[#050B14] px-6 pb-24 pt-36 text-[#F6F1E7] sm:px-12">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">Journal</p>
+          <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4">
+            Fragrance Stories &amp; Tips
+          </SplitReveal>
+
+          <div className="mt-16 space-y-20">
+            {BLOG_POSTS.map((post) => {
+              const isOpen = expandedSlug === post.slug;
+              return (
+                <article
+                  key={post.slug}
+                  className="grid items-center gap-10 border-t border-white/15 pt-12 lg:grid-cols-12"
+                >
+                  <div className="lg:col-span-5">
+                    <ParallaxImage
+                      src={post.image}
+                      alt={post.title}
+                      aspect="aspect-[16/11]"
+                      className="rounded-3xl"
+                    />
+                  </div>
+                  <div className="lg:col-span-7">
+                    <div className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#A3C4C7]">
+                      <span className="text-[#D9A55B]">{post.date}</span>
+                      <span>{post.category}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h2 className="font-editorial mt-3 text-3xl text-[#F6F1E7] sm:text-4xl">
+                      {post.title}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-[#E9DCC6]/80">
+                      {post.excerpt}
+                    </p>
+
+                    {isOpen && (
+                      <div className="mt-5 space-y-3 border-l border-[#D9A55B]/40 pl-4 text-sm leading-relaxed text-[#E9DCC6]/90">
+                        {post.content.map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setExpandedSlug(isOpen ? null : post.slug)}
+                      className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#D9A55B] hover:text-[#F6F1E7]"
+                    >
+                      {isOpen ? 'Close Story' : 'Continue Reading'}{' '}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default BlogPage;

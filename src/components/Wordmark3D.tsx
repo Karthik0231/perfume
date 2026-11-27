@@ -1,0 +1,159 @@
+import React, { useEffect, useRef } from 'react';
+import { gsap, useGSAP } from '@/lib/animations/gsapConfig';
+import { useUIStore } from '@/store/useUIStore';
+
+interface Wordmark3DProps {
+  leftRef?: React.RefObject<HTMLDivElement>;
+  rightRef?: React.RefObject<HTMLDivElement>;
+  sceneRef?: React.RefObject<HTMLDivElement>;
+}
+
+const EXTRUSION_COUNT = 14;
+
+/**
+ * Sculpted 3D-extruded "KUNDAROMA" wordmark built with 14 CSS 3D translateZ layers
+ * shaded from warm sand/gold highlight on the face into deep ocean teal & navy depth.
+ * Desktop uses gsap.quickTo pointer tilt; mobile uses gentle sway + gyroscope.
+ */
+export const Wordmark3D: React.FC<Wordmark3DProps> = ({ leftRef, rightRef, sceneRef }) => {
+  const internalRef = useRef<HTMLDivElement>(null);
+  const tiltRef = sceneRef || internalRef;
+  const { tier, isTouch, reducedMotion } = useUIStore((s) => s.tierProfile);
+
+  const layers = tier === 'low' || reducedMotion ? 1 : EXTRUSION_COUNT;
+
+  useGSAP(
+    () => {
+      const target = tiltRef.current;
+      if (!target || reducedMotion || tier === 'low') return;
+
+      if (!isTouch) {
+        const rotYTo = gsap.quickTo(target, 'rotateY', { duration: 0.55, ease: 'power3.out' });
+        const rotXTo = gsap.quickTo(target, 'rotateX', { duration: 0.55, ease: 'power3.out' });
+
+        const onMove = (e: MouseEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          rotYTo(nx * 16);
+          rotXTo(-ny * 10);
+        };
+
+        window.addEventListener('mousemove', onMove, { passive: true });
+        return () => window.removeEventListener('mousemove', onMove);
+      } else {
+        const sway = gsap.to(target, {
+          rotateY: 6,
+          rotateX: 2.5,
+          duration: 3.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+        return () => sway.kill();
+      }
+    },
+    { scope: tiltRef, dependencies: [tier, isTouch, reducedMotion] }
+  );
+
+  // Mobile gyroscope subtle tilt when supported
+  useEffect(() => {
+    const target = tiltRef.current;
+    if (!target || !isTouch || reducedMotion || tier === 'low') return;
+
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null || e.beta == null) return;
+      const ry = Math.max(-10, Math.min(10, e.gamma * 0.35));
+      const rx = Math.max(-6, Math.min(6, (e.beta - 45) * 0.15));
+      gsap.to(target, { rotateY: ry, rotateX: -rx, duration: 0.5, ease: 'power2.out' });
+    };
+
+    window.addEventListener('deviceorientation', onOrient, { passive: true });
+    return () => window.removeEventListener('deviceorientation', onOrient);
+  }, [isTouch, reducedMotion, tier, tiltRef]);
+
+  const getLayerColor = (i: number) => {
+    if (i === 0) return undefined;
+    if (i <= 3) return 'rgba(217, 165, 91, 0.52)';
+    if (i <= 8) return 'rgba(14, 58, 71, 0.72)';
+    return 'rgba(5, 11, 20, 0.88)';
+  };
+
+  return (
+    <div
+      aria-label="KUNDAROMA"
+      className="pointer-events-none relative z-10 flex w-full max-w-[98vw] select-none items-center justify-center"
+      style={{ perspective: '1100px' }}
+    >
+      <div
+        ref={tiltRef}
+        className="relative flex items-center justify-center will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
+        {/* Left Half: KUNDA */}
+        <div
+          ref={leftRef}
+          className="relative will-change-transform"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {Array.from({ length: layers }).map((_, i) => {
+            const z = -i * 2.4;
+            const isFront = i === 0;
+            return (
+              <span
+                key={`L-${i}`}
+                aria-hidden={!isFront}
+                className={`block font-editorial fluid-display font-light uppercase ${
+                  isFront ? 'relative z-20 text-[#E9DCC6]' : 'pointer-events-none absolute inset-0 z-10'
+                }`}
+                style={{
+                  transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
+                  color: getLayerColor(i),
+                  textShadow: isFront ? '0 10px 30px rgba(5, 11, 20, 0.65)' : undefined,
+                }}
+              >
+                KUNDA
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Right Half: ROMA */}
+        <div
+          ref={rightRef}
+          className="relative will-change-transform"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {Array.from({ length: layers }).map((_, i) => {
+            const z = -i * 2.4;
+            const isFront = i === 0;
+            return (
+              <span
+                key={`R-${i}`}
+                aria-hidden={!isFront}
+                className={`block font-editorial fluid-display font-light italic uppercase ${
+                  isFront ? 'relative z-20 text-[#D9A55B]' : 'pointer-events-none absolute inset-0 z-10'
+                }`}
+                style={{
+                  transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
+                  color: getLayerColor(i),
+                  textShadow: isFront ? '0 10px 30px rgba(5, 11, 20, 0.65)' : undefined,
+                }}
+              >
+                ROMA
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Ground shadow / caustic reflection */}
+        {layers > 1 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-8 left-1/2 h-10 w-[85%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(5,11,20,0.85)_0%,transparent_72%)] opacity-70"
+            style={{ transform: 'translateX(-50%) rotateX(80deg) translateZ(-40px)' }}
+          />
+        )}
+      </div>
+    </div>
+  );
+};

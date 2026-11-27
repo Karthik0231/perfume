@@ -1,0 +1,86 @@
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Instagram } from 'lucide-react';
+import { ABOUT_ART_COPY, BRAND_INFO, STORY_COPY } from '@/data/brand';
+import { SplitReveal } from '@/components/SplitReveal';
+import { ParallaxImage } from '@/components/ParallaxImage';
+import { Magnetic } from '@/components/Magnetic';
+
+const AboutPage: React.FC = () => {
+  return (
+    <>
+      <Helmet>
+        <title>About Us – The Story Behind the Scent | Kundaroma</title>
+        <meta name="description" content={STORY_COPY.lead} />
+      </Helmet>
+
+      <article className="min-h-[100svh] bg-[#050B14] px-6 pb-24 pt-32 text-[#F6F1E7] sm:px-12 sm:pt-36">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">
+            About Us · {BRAND_INFO.founder}
+          </p>
+          <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4">
+            {STORY_COPY.heading}
+          </SplitReveal>
+
+          <p className="font-editorial mt-8 max-w-4xl text-3xl font-light leading-snug text-[#E9DCC6] sm:text-5xl">
+            {STORY_COPY.lead}
+          </p>
+
+          <div className="mt-14 grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <ParallaxImage
+                src={BRAND_INFO.founderSareeEditorial}
+                alt={`${BRAND_INFO.founder} — Kundaroma`}
+                aspect="aspect-[4/3]"
+                className="rounded-[2.5rem]"
+              />
+            </div>
+            <div className="space-y-6 text-base leading-relaxed text-[#E9DCC6]/85 lg:col-span-6">
+              {STORY_COPY.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+              <Magnetic>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#D9A55B]/45 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#D9A55B] hover:bg-[#D9A55B] hover:text-[#050B14]"
+                >
+                  <Instagram className="h-4 w-4" /> Follow {BRAND_INFO.founder}
+                </a>
+              </Magnetic>
+            </div>
+          </div>
+
+          <div className="mt-24 grid items-center gap-12 border-t border-white/10 pt-20 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-6">
+              <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">Craft</p>
+              <SplitReveal as="h2" className="font-editorial fluid-h2">
+                {ABOUT_ART_COPY.heading}
+              </SplitReveal>
+              {ABOUT_ART_COPY.paragraphs.map((p, idx) => (
+                <p key={idx} className="text-base leading-relaxed text-[#E9DCC6]/85">
+                  {p}
+                </p>
+              ))}
+              <p className="font-editorial text-2xl italic text-[#D9A55B]">
+                {BRAND_INFO.chemistryLine}
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <ParallaxImage
+                src={BRAND_INFO.founderCasualEditorial}
+                alt={`${BRAND_INFO.founder} in studio`}
+                aspect="aspect-[4/3]"
+                className="rounded-[2.5rem]"
+              />
+            </div>
+          </div>
+        </div>
+      </article>
+    </>
+  );
+};
+
+export default AboutPage;
