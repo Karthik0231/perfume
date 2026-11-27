@@ -1,7 +1,8 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Instagram } from 'lucide-react';
 import { ABOUT_ART_COPY, BRAND_INFO, STORY_COPY } from '@/data/brand';
+import { SEO_DEFAULTS, SITE_URL } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { SplitReveal } from '@/components/SplitReveal';
 import { ParallaxImage } from '@/components/ParallaxImage';
 import { Magnetic } from '@/components/Magnetic';
@@ -9,10 +10,24 @@ import { Magnetic } from '@/components/Magnetic';
 const AboutPage: React.FC = () => {
   return (
     <>
-      <Helmet>
-        <title>About Us – The Story Behind the Scent | Kundaroma</title>
-        <meta name="description" content={STORY_COPY.lead} />
-      </Helmet>
+      <Seo
+        title="About Us – The Story Behind the Scent | Kundaroma"
+        description={STORY_COPY.lead}
+        path="/about"
+        image={SEO_DEFAULTS.founderOgImage}
+        imageAlt="Sushmitha Saligrama — Founder of Kundaroma"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About Kundaroma & Sushmitha Saligrama',
+          url: `${SITE_URL}/about`,
+          mainEntity: {
+            '@type': 'Person',
+            name: BRAND_INFO.founder,
+            worksFor: { '@type': 'Organization', name: 'Kundaroma' },
+          },
+        }}
+      />
 
       <article className="min-h-[100svh] bg-[#F6F1E7] px-6 pb-24 pt-32 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:pt-36">
         <div className="mx-auto max-w-6xl">

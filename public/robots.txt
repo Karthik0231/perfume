@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /track-order
+
+Sitemap: https://perfume-seven-rosy.vercel.app/sitemap.xml

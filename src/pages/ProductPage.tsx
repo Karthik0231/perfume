@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import { Check, Minus, Plus } from 'lucide-react';
 import { KADAL_PRODUCT, PRODUCTS } from '@/data/brand';
+import { SEO_DEFAULTS, SITE_URL } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { useCartStore } from '@/store/useCartStore';
 import { SplitReveal } from '@/components/SplitReveal';
 import { Magnetic } from '@/components/Magnetic';
@@ -15,27 +16,49 @@ const ProductPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const addItem = useCartStore((s) => s.addItem);
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.subtitle,
-    brand: { '@type': 'Brand', name: product.brand },
-    description: `${product.description} ${product.whatItSmellsLike}`,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: product.price,
-      availability: 'https://schema.org/InStock',
+  const schema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.subtitle,
+      image: [SEO_DEFAULTS.defaultOgImage, SEO_DEFAULTS.bottleImage],
+      brand: { '@type': 'Brand', name: product.brand },
+      description: `${product.description} ${product.whatItSmellsLike}`,
+      offers: {
+        '@type': 'Offer',
+        url: `${SITE_URL}/buy-now/${product.slug}`,
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: 'https://schema.org/InStock',
+      },
     },
-  };
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: product.name,
+          item: `${SITE_URL}/buy-now/${product.slug}`,
+        },
+      ],
+    },
+  ];
 
   return (
     <>
-      <Helmet>
-        <title>{product.name} | Kundaroma</title>
-        <meta name="description" content={product.whatItSmellsLike} />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      </Helmet>
+      <Seo
+        title={`${product.name} Eau De Perfum 50ml | Kundaroma`}
+        description={product.whatItSmellsLike}
+        path={`/buy-now/${product.slug}`}
+        type="product"
+        image={SEO_DEFAULTS.defaultOgImage}
+        imageAlt={`${product.subtitle} by Kundaroma`}
+        jsonLd={schema}
+      />
 
       <section className="min-h-[100svh] bg-[#F6F1E7] px-5 pb-32 pt-28 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:pb-24 sm:pt-32">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">

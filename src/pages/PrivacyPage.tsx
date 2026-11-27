@@ -1,7 +1,8 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import { PRIVACY_SECTIONS } from '@/data/brand';
+import { SEO_DEFAULTS } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { useTransitionNavigate } from '@/hooks/useTransitionNavigate';
 import { SplitReveal } from '@/components/SplitReveal';
 
@@ -10,10 +11,12 @@ const PrivacyPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Privacy Policy | Kundaroma</title>
-        <meta name="description" content="Kundaroma Privacy Policy — Last Updated: April 2026." />
-      </Helmet>
+      <Seo
+        title="Privacy Policy | Kundaroma"
+        description="Kundaroma Privacy Policy — Last Updated: April 2026."
+        path="/privacy"
+        image={SEO_DEFAULTS.defaultOgImage}
+      />
 
       <article className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto max-w-4xl">

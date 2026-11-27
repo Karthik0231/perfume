@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { BRAND_INFO, PRODUCTS } from '@/data/brand';
+import { SEO_DEFAULTS, SITE_URL } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { SplitReveal } from '@/components/SplitReveal';
 import { Magnetic } from '@/components/Magnetic';
 import { useCartStore } from '@/store/useCartStore';
@@ -29,13 +30,18 @@ const ShopPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Shop Perfumes &amp; Attars | Kundaroma</title>
-        <meta
-          name="description"
-          content="Shop Kundaroma coastal fragrances. Explore Kadal Eau De Perfum 50ml."
-        />
-      </Helmet>
+      <Seo
+        title="Shop Perfumes & Attars | Kundaroma"
+        description="Shop Kundaroma luxury coastal fragrances. Explore Kadal Eau De Perfum 50ml crafted by Sushmitha Saligrama."
+        path="/shop"
+        image={SEO_DEFAULTS.defaultOgImage}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Shop Perfumes & Attars | Kundaroma',
+          url: `${SITE_URL}/shop`,
+        }}
+      />
 
       <section className="relative min-h-[100svh] bg-[#F6F1E7] px-5 pb-24 pt-32 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:pt-36">
         <div className="mx-auto max-w-7xl">

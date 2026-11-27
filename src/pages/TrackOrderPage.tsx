@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { PackageCheck, Search } from 'lucide-react';
 import { orderService, type OrderRecord } from '@/services/orderService';
+import { Seo } from '@/components/Seo';
 import { SplitReveal } from '@/components/SplitReveal';
 
 const TrackOrderPage: React.FC = () => {
@@ -24,10 +24,12 @@ const TrackOrderPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Track My Order | Kundaroma</title>
-        <meta name="description" content="Track your Kundaroma fragrance order status." />
-      </Helmet>
+      <Seo
+        title="Track My Order | Kundaroma"
+        description="Track your Kundaroma fragrance order status."
+        path="/track-order"
+        noIndex
+      />
 
       <section className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto max-w-2xl">

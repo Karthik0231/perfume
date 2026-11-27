@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '@/data/brand';
+import { SEO_DEFAULTS, SITE_URL } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { SplitReveal } from '@/components/SplitReveal';
 import { ParallaxImage } from '@/components/ParallaxImage';
 
@@ -10,13 +11,19 @@ const BlogPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Fragrance Stories &amp; Tips | Kundaroma Blog</title>
-        <meta
-          name="description"
-          content="Coastal fragrance stories, scent rituals, and notes insights from Kundaroma."
-        />
-      </Helmet>
+      <Seo
+        title="Fragrance Stories & Tips | Kundaroma Blog"
+        description="Coastal fragrance stories, scent rituals, and notes insights from Kundaroma."
+        path="/blog"
+        type="article"
+        image={SEO_DEFAULTS.defaultOgImage}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: 'Kundaroma Fragrance Stories & Tips',
+          url: `${SITE_URL}/blog`,
+        }}
+      />
 
       <section className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto max-w-6xl">

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Clock, Mail, MapPin } from 'lucide-react';
 import { BRAND_INFO } from '@/data/brand';
+import { SEO_DEFAULTS, SITE_URL } from '@/lib/seo/siteConfig';
+import { Seo } from '@/components/Seo';
 import { orderService } from '@/services/orderService';
 import { SplitReveal } from '@/components/SplitReveal';
 import { Magnetic } from '@/components/Magnetic';
@@ -31,10 +32,18 @@ const ContactPage: React.FC = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact Us | Kundaroma</title>
-        <meta name="description" content={BRAND_INFO.helpText} />
-      </Helmet>
+      <Seo
+        title="Contact Us | Kundaroma"
+        description={`${BRAND_INFO.helpText} Head Office in Udupi, Karnataka.`}
+        path="/contact"
+        image={SEO_DEFAULTS.defaultOgImage}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Kundaroma',
+          url: `${SITE_URL}/contact`,
+        }}
+      />
 
       <section className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-12">
