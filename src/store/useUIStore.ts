@@ -2,6 +2,31 @@ import { create } from 'zustand';
 import { detectTier, type TierProfile } from '@/lib/detectTier';
 import type { TransitionVariant } from '@/lib/animations/transitionConfig';
 
+export type ThemeMode = 'dark' | 'light';
+
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = localStorage.getItem('kundaroma-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {}
+  return 'light';
+}
+
+function applyThemeToDocument(theme: ThemeMode) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.classList.remove('dark', 'light');
+  root.classList.add(theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', theme === 'light' ? '#F6F1E7' : '#050B14');
+  }
+  try {
+    localStorage.setItem('kundaroma-theme', theme);
+  } catch {}
+}
+
 interface ConfirmDialogConfig {
   title?: string;
   message?: string;
@@ -18,6 +43,7 @@ export interface TransitionPayload {
 }
 
 interface UIState {
+  theme: ThemeMode;
   preloaderDone: boolean;
   menuOpen: boolean;
   searchOpen: boolean;
@@ -26,6 +52,8 @@ interface UIState {
   routeAnnouncement: string;
   confirmDialog: ConfirmDialogConfig | null;
   tierProfile: TierProfile;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   setPreloaderDone: (done: boolean) => void;
   setMenuOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
@@ -39,8 +67,11 @@ interface UIState {
 }
 
 let reqCounter = 1;
+const initialTheme = readInitialTheme();
+applyThemeToDocument(initialTheme);
 
 export const useUIStore = create<UIState>((set) => ({
+  theme: initialTheme,
   preloaderDone: false,
   menuOpen: false,
   searchOpen: false,
@@ -49,6 +80,16 @@ export const useUIStore = create<UIState>((set) => ({
   routeAnnouncement: '',
   confirmDialog: null,
   tierProfile: detectTier(),
+  setTheme: (theme) => {
+    applyThemeToDocument(theme);
+    set({ theme });
+  },
+  toggleTheme: () =>
+    set((s) => {
+      const next: ThemeMode = s.theme === 'dark' ? 'light' : 'dark';
+      applyThemeToDocument(next);
+      return { theme: next };
+    }),
   setPreloaderDone: (preloaderDone) => set({ preloaderDone }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   setSearchOpen: (searchOpen) => set({ searchOpen }),

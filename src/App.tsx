@@ -25,7 +25,7 @@ const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const TrackOrderPage = lazy(() => import('@/pages/TrackOrderPage'));
 
 const RouteFallback: React.FC = () => (
-  <div className="flex min-h-[100svh] items-center justify-center bg-[#050B14]">
+  <div className="flex min-h-[100svh] items-center justify-center bg-[#F6F1E7] dark:bg-[#050B14]">
     <BrandLoader label="Distilling coastal experience" size="lg" />
   </div>
 );

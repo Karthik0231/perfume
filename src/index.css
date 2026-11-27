@@ -2,27 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+html.dark {
   --color-navy: #050b14;
   --color-ocean: #0e3a47;
   --color-seafoam: #a3c4c7;
   --color-sand: #e9dcc6;
   --color-amber: #d9a55b;
   --color-offwhite: #f6f1e7;
+
+  --bg-page: #050b14;
+  --bg-surface: rgba(5, 11, 20, 0.92);
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-pill: rgba(14, 58, 71, 0.52);
+  --text-main: #f6f1e7;
+  --text-soft: rgba(233, 220, 198, 0.85);
+  --text-muted: #a3c4c7;
+  --accent-gold: #d9a55b;
+  --accent-ink: #050b14;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-gold: rgba(217, 165, 91, 0.35);
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-page: #f6f1e7;
+  --bg-surface: rgba(246, 241, 231, 0.94);
+  --bg-card: rgba(14, 58, 71, 0.05);
+  --bg-pill: rgba(220, 232, 234, 0.72);
+  --text-main: #050b14;
+  --text-soft: rgba(5, 11, 20, 0.82);
+  --text-muted: #0e3a47;
+  --accent-gold: #ad772e;
+  --accent-ink: #f6f1e7;
+  --border-subtle: rgba(5, 11, 20, 0.14);
+  --border-gold: rgba(173, 119, 46, 0.42);
+  color-scheme: light;
 }
 
 html {
-  background-color: var(--color-navy);
-  color: var(--color-offwhite);
+  background-color: var(--bg-page);
+  color: var(--text-main);
   font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   scroll-behavior: auto;
   overflow-x: clip;
+  transition: background-color 0.4s var(--ease-luxury), color 0.4s var(--ease-luxury);
 }
 
 body {
-  background-color: var(--color-navy);
-  color: var(--color-offwhite);
+  background-color: var(--bg-page);
+  color: var(--text-main);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -40,6 +70,11 @@ body {
   opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   will-change: transform;
+}
+
+/* Deepen gold logo slightly on light sand backgrounds for crisp contrast */
+html.light .logo-adaptive {
+  filter: brightness(0.74) contrast(1.16);
 }
 
 /* Editorial typography utilities */
@@ -70,7 +105,6 @@ body {
   position: relative;
   display: inline-block;
 }
-
 .link-underline::after {
   content: '';
   position: absolute;
@@ -83,7 +117,6 @@ body {
   transform-origin: right center;
   transition: transform 0.45s var(--ease-luxury);
 }
-
 .link-underline:hover::after,
 .link-underline:focus-visible::after {
   transform: scaleX(1);
@@ -92,10 +125,15 @@ body {
 
 /* Glassmorphism UI surface (small surfaces only: nav, drawer, modals) */
 .glass-ui {
-  background: rgba(5, 11, 20, 0.72);
+  background: rgba(5, 11, 20, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(233, 220, 198, 0.12);
+  border: 1px solid rgba(233, 220, 198, 0.14);
+}
+
+html.light .glass-ui {
+  background: rgba(246, 241, 231, 0.86);
+  border: 1px solid rgba(5, 11, 20, 0.12);
 }
 
 /* Marquee animation */
@@ -103,7 +141,6 @@ body {
   0% {
     transform: translate3d(0, 0, 0);
   }
-
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -155,7 +192,6 @@ body {
   .animate-marquee {
     animation: none;
   }
-
   .has-grain::after {
     display: none;
   }
@@ -163,7 +199,6 @@ body {
 
 /* Hide default cursor on desktop when custom cursor active */
 @media (pointer: fine) {
-
   body.custom-cursor-active,
   body.custom-cursor-active a,
   body.custom-cursor-active button {
@@ -183,7 +218,6 @@ body {
   font-weight: 600;
   border-radius: 9999px;
 }
-
 .skip-link:focus {
   top: 1rem;
 }

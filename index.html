@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,7 +8,7 @@
       name="description"
       content="We capture emotions in a bottle, transforming the soul of the coast into fragrances that linger beyond the senses. Experience Kadal Eau De Perfum by Kundaroma."
     />
-    <meta name="theme-color" content="#050B14" />
+    <meta name="theme-color" content="#F6F1E7" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/logo-mark.png" />
     <meta property="og:image" content="/assets/og-image.jpg" />
@@ -17,6 +17,17 @@
       property="og:description"
       content="Emotions in a bottle. The soul of the coast. Shop Kadal Eau De Perfum 50ml by Sushmitha Saligrama."
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kundaroma-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.remove('light');
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,7 +37,7 @@
     <link rel="preload" as="image" href="/assets/bottle-kadal.webp" />
     <link rel="preload" as="image" href="/assets/logo-full.webp" />
   </head>
-  <body class="bg-[#050B14] text-[#F6F1E7] antialiased selection:bg-[#D9A55B]/30 selection:text-[#F6F1E7]">
+  <body class="antialiased selection:bg-[#D9A55B]/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

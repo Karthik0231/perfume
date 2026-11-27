@@ -6,12 +6,10 @@ import { useUIStore } from '@/store/useUIStore';
 const RING_R = 20;
 const RING_C = 2 * Math.PI * RING_R;
 
-/**
- * Floating Back-to-Top button with live scroll progress ring, mounted across all pages.
- */
 export const ScrollToTopButton: React.FC = () => {
   const { scrollToTop } = useSmoothScroll();
   const preloaderDone = useUIStore((s) => s.preloaderDone);
+  const theme = useUIStore((s) => s.theme);
   const [visible, setVisible] = useState(false);
   const [ratio, setRatio] = useState(0);
 
@@ -30,31 +28,26 @@ export const ScrollToTopButton: React.FC = () => {
   if (!preloaderDone) return null;
 
   const dashOffset = RING_C * (1 - ratio);
+  const ringTrack = theme === 'light' ? 'rgba(173, 119, 46, 0.2)' : 'rgba(217, 165, 91, 0.2)';
+  const ringGold = theme === 'light' ? '#AD772E' : '#D9A55B';
 
   return (
     <button
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
-      className={`fixed bottom-20 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#050B14]/85 text-[#F6F1E7] shadow-xl backdrop-blur-md transition-all duration-300 hover:border-[#D9A55B] hover:text-[#D9A55B] sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-20 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-black/15 bg-[#F6F1E7]/90 text-[#050B14] shadow-xl backdrop-blur-md transition-all duration-300 hover:border-[#AD772E] hover:text-[#AD772E] dark:border-white/15 dark:bg-[#050B14]/85 dark:text-[#F6F1E7] dark:hover:border-[#D9A55B] dark:hover:text-[#D9A55B] sm:bottom-8 sm:right-8 ${
         visible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
       <svg className="pointer-events-none absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r={RING_R} fill="none" stroke={ringTrack} strokeWidth="1.5" />
         <circle
           cx="24"
           cy="24"
           r={RING_R}
           fill="none"
-          stroke="rgba(217, 165, 91, 0.2)"
-          strokeWidth="1.5"
-        />
-        <circle
-          cx="24"
-          cy="24"
-          r={RING_R}
-          fill="none"
-          stroke="#D9A55B"
+          stroke={ringGold}
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray={RING_C}

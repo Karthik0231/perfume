@@ -124,32 +124,39 @@ export const AuthModal: React.FC = () => {
     }
   };
 
+  const inputCls =
+    'w-full rounded-xl border border-black/15 bg-black/[0.03] px-4 py-3 text-sm outline-none focus:border-[#AD772E] dark:border-white/15 dark:bg-white/5 dark:focus:border-[#D9A55B]';
+  const primaryBtnCls =
+    'min-h-[46px] w-full rounded-full bg-[#050B14] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#F6F1E7] disabled:opacity-60 dark:bg-[#D9A55B] dark:text-[#050B14]';
+
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md dark:bg-black/75"
       role="dialog"
       aria-modal="true"
       aria-label="Kundaroma Account"
     >
-      <div className="glass-ui relative w-full max-w-md rounded-3xl border border-[#E9DCC6]/20 bg-[#050B14]/95 p-7 text-[#F6F1E7] shadow-2xl">
+      <div className="glass-ui relative w-full max-w-md rounded-3xl border border-black/10 bg-[#F6F1E7]/95 p-7 text-[#050B14] shadow-2xl dark:border-[#E9DCC6]/20 dark:bg-[#050B14]/95 dark:text-[#F6F1E7]">
         <button
           type="button"
           onClick={closeAuth}
           aria-label="Close login modal"
-          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-[#D9A55B]"
+          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-black/15 hover:border-[#AD772E] dark:border-white/15 dark:hover:border-[#D9A55B]"
         >
           <X className="h-4 w-4" />
         </button>
 
         {user ? (
           <div className="space-y-4 py-4">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#D9A55B]">My Account</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-[#AD772E] dark:text-[#D9A55B]">
+              My Account
+            </p>
             <h2 className="font-editorial text-3xl">Welcome Back, {user.name}</h2>
-            <p className="text-sm text-[#A3C4C7]">{user.email}</p>
+            <p className="text-sm text-[#0E3A47] dark:text-[#A3C4C7]">{user.email}</p>
             <button
               type="button"
               onClick={logout}
-              className="mt-4 w-full rounded-full border border-[#E9DCC6]/30 py-3 text-xs uppercase tracking-[0.2em] hover:border-[#D9A55B] hover:text-[#D9A55B]"
+              className="mt-4 w-full rounded-full border border-black/25 py-3 text-xs uppercase tracking-[0.2em] hover:border-[#AD772E] dark:border-[#E9DCC6]/30 dark:hover:border-[#D9A55B]"
             >
               Sign Out
             </button>
@@ -157,23 +164,26 @@ export const AuthModal: React.FC = () => {
         ) : (
           <>
             <div className="mb-6">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9A55B]">
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#AD772E] dark:text-[#D9A55B]">
                 {BRAND_INFO.monogram} · {BRAND_INFO.name}
               </p>
-              <h2 className="font-editorial mt-1 text-3xl text-[#F6F1E7]">Welcome Back</h2>
-              <p className="mt-1 text-xs text-[#A3C4C7]">Login to your account</p>
+              <h2 className="font-editorial mt-1 text-3xl">Welcome Back</h2>
+              <p className="mt-1 text-xs text-[#0E3A47] dark:text-[#A3C4C7]">Login to your account</p>
             </div>
 
             {(view === 'login' || view === 'register') && (
-              <div className="mb-5 grid grid-cols-2 rounded-full border border-white/15 p-1 text-xs">
+              <div className="mb-5 grid grid-cols-2 rounded-full border border-black/15 p-1 text-xs dark:border-white/15">
                 <button
                   type="button"
                   onClick={() => {
                     resetMessages();
                     setView('login');
                   }}
-                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${view === 'login' ? 'bg-[#D9A55B] font-semibold text-[#050B14]' : 'text-[#E9DCC6]/70'
-                    }`}
+                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${
+                    view === 'login'
+                      ? 'bg-[#050B14] font-semibold text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]'
+                      : 'opacity-70'
+                  }`}
                 >
                   Login
                 </button>
@@ -183,10 +193,11 @@ export const AuthModal: React.FC = () => {
                     resetMessages();
                     setView('register');
                   }}
-                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${view === 'register'
-                    ? 'bg-[#D9A55B] font-semibold text-[#050B14]'
-                    : 'text-[#E9DCC6]/70'
-                    }`}
+                  className={`rounded-full py-2 uppercase tracking-[0.18em] transition-colors ${
+                    view === 'register'
+                      ? 'bg-[#050B14] font-semibold text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]'
+                      : 'opacity-70'
+                  }`}
                 >
                   Register
                 </button>
@@ -194,12 +205,12 @@ export const AuthModal: React.FC = () => {
             )}
 
             {error && (
-              <p className="mb-4 rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-200">
+              <p className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-700 dark:text-red-200">
                 {error}
               </p>
             )}
             {notice && (
-              <p className="mb-4 rounded-xl border border-[#D9A55B]/30 bg-[#D9A55B]/10 px-3.5 py-2 text-xs text-[#E9DCC6]">
+              <p className="mb-4 rounded-xl border border-[#AD772E]/30 bg-[#AD772E]/10 px-3.5 py-2 text-xs">
                 {notice}
               </p>
             )}
@@ -207,7 +218,7 @@ export const AuthModal: React.FC = () => {
             {view === 'login' && (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Email
                   </label>
                   <input
@@ -216,11 +227,11 @@ export const AuthModal: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Password
                   </label>
                   <input
@@ -229,7 +240,7 @@ export const AuthModal: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
                 <div className="flex justify-end">
@@ -239,16 +250,12 @@ export const AuthModal: React.FC = () => {
                       resetMessages();
                       setView('forgot');
                     }}
-                    className="text-xs text-[#A3C4C7] hover:text-[#D9A55B]"
+                    className="text-xs text-[#0E3A47] hover:text-[#AD772E] dark:text-[#A3C4C7] dark:hover:text-[#D9A55B]"
                   >
                     Forgot password?
                   </button>
                 </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="min-h-[46px] w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-opacity disabled:opacity-60"
-                >
+                <button type="submit" disabled={loading} className={primaryBtnCls}>
                   <AsyncActionContent state={loading ? 'loading' : 'idle'} idleLabel="Login" />
                 </button>
               </form>
@@ -257,7 +264,7 @@ export const AuthModal: React.FC = () => {
             {view === 'register' && (
               <form onSubmit={handleSendVerification} className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Full Name
                   </label>
                   <input
@@ -265,11 +272,11 @@ export const AuthModal: React.FC = () => {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Email
                   </label>
                   <input
@@ -277,11 +284,11 @@ export const AuthModal: React.FC = () => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Password
                   </label>
                   <input
@@ -289,14 +296,10 @@ export const AuthModal: React.FC = () => {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="min-h-[46px] w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] disabled:opacity-60"
-                >
+                <button type="submit" disabled={loading} className={primaryBtnCls}>
                   <AsyncActionContent
                     state={loading ? 'loading' : 'idle'}
                     idleLabel="Send Verification Code"
@@ -307,12 +310,12 @@ export const AuthModal: React.FC = () => {
 
             {view === 'register-verify' && (
               <form onSubmit={handleCreateAccount} className="space-y-4">
-                <div className="flex items-center gap-3 rounded-xl border border-[#A3C4C7]/20 bg-[#0E3A47]/25 p-3 text-xs text-[#E9DCC6]">
-                  <Mail className="h-4 w-4 shrink-0 text-[#D9A55B]" />
+                <div className="flex items-center gap-3 rounded-xl border border-[#0E3A47]/20 bg-[#DCE8EA]/50 p-3 text-xs dark:border-[#A3C4C7]/20 dark:bg-[#0E3A47]/25">
+                  <Mail className="h-4 w-4 shrink-0 text-[#AD772E] dark:text-[#D9A55B]" />
                   <span>We&apos;ve sent a 6-digit code to {pendingEmail} (demo: any 6 digits)</span>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Verification Code
                   </label>
                   <input
@@ -322,28 +325,23 @@ export const AuthModal: React.FC = () => {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="123456"
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-center text-lg tracking-[0.4em] outline-none focus:border-[#D9A55B]"
+                    className={`${inputCls} text-center text-lg tracking-[0.4em]`}
                   />
                 </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
-                >
+                <button type="submit" disabled={loading} className={primaryBtnCls}>
                   {loading ? 'Creating...' : 'Create Account'}
                 </button>
-                <div className="flex justify-between text-xs text-[#A3C4C7]">
+                <div className="flex justify-between text-xs text-[#0E3A47] dark:text-[#A3C4C7]">
                   <button
                     type="button"
                     onClick={() => setView('register')}
-                    className="inline-flex items-center gap-1 hover:text-[#F6F1E7]"
+                    className="inline-flex items-center gap-1"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" /> Change email
                   </button>
                   <button
                     type="button"
                     onClick={() => setNotice(`Verification code resent to ${pendingEmail}.`)}
-                    className="hover:text-[#F6F1E7]"
                   >
                     Resend code
                   </button>
@@ -354,7 +352,7 @@ export const AuthModal: React.FC = () => {
             {view === 'forgot' && (
               <form onSubmit={handleSendReset} className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-[#E9DCC6]/75">
+                  <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] opacity-75">
                     Email
                   </label>
                   <input
@@ -362,20 +360,16 @@ export const AuthModal: React.FC = () => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
-                >
+                <button type="submit" disabled={loading} className={primaryBtnCls}>
                   {loading ? 'Sending...' : 'Send Reset Code'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setView('login')}
-                  className="block w-full text-center text-xs text-[#A3C4C7] hover:text-[#F6F1E7]"
+                  className="block w-full text-center text-xs text-[#0E3A47] dark:text-[#A3C4C7]"
                 >
                   Back to login
                 </button>
@@ -384,7 +378,7 @@ export const AuthModal: React.FC = () => {
 
             {view === 'forgot-verify' && (
               <form onSubmit={handleVerifyReset} className="space-y-4">
-                <p className="text-xs text-[#A3C4C7]">
+                <p className="text-xs text-[#0E3A47] dark:text-[#A3C4C7]">
                   Enter the 6-digit reset code sent to {pendingEmail}
                 </p>
                 <input
@@ -394,15 +388,12 @@ export const AuthModal: React.FC = () => {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="Reset Code"
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-center text-lg tracking-[0.35em] outline-none focus:border-[#D9A55B]"
+                  className={`${inputCls} text-center text-lg tracking-[0.35em]`}
                 />
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
-                >
+                <button type="submit" className={primaryBtnCls}>
                   Verify Code
                 </button>
-                <div className="flex justify-between text-xs text-[#A3C4C7]">
+                <div className="flex justify-between text-xs text-[#0E3A47] dark:text-[#A3C4C7]">
                   <button type="button" onClick={() => setView('forgot')}>
                     Change email
                   </button>
@@ -424,7 +415,7 @@ export const AuthModal: React.FC = () => {
                   placeholder="New Password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                  className={inputCls}
                 />
                 <input
                   type="password"
@@ -432,34 +423,31 @@ export const AuthModal: React.FC = () => {
                   placeholder="Confirm Password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#D9A55B]"
+                  className={inputCls}
                 />
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-[#D9A55B] py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
-                >
+                <button type="submit" className={primaryBtnCls}>
                   Update Password
                 </button>
               </form>
             )}
 
-            <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-white/35">
-              <span className="h-px flex-1 bg-white/10" />
+            <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] opacity-40">
+              <span className="h-px flex-1 bg-current" />
               OR
-              <span className="h-px flex-1 bg-white/10" />
+              <span className="h-px flex-1 bg-current" />
             </div>
 
             <button
               type="button"
               onClick={handleGoogle}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 py-3 text-xs uppercase tracking-[0.18em] text-[#F6F1E7] hover:border-[#D9A55B]"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-black/20 py-3 text-xs uppercase tracking-[0.18em] hover:border-[#AD772E] dark:border-white/20 dark:hover:border-[#D9A55B]"
             >
               Continue with Google
             </button>
 
-            <div className="mt-5 flex items-center justify-center gap-2 text-[11px] text-[#A3C4C7]/70">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#D9A55B]" />
+            <div className="mt-5 flex items-center justify-center gap-2 text-[11px] text-[#0E3A47]/80 dark:text-[#A3C4C7]/70">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#AD772E] dark:text-[#D9A55B]" />
               <span>{BRAND_INFO.authTagline}</span>
             </div>
           </>

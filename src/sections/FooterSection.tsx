@@ -33,11 +33,7 @@ export const FooterSection: React.FC = () => {
           opacity: 1,
           duration: 1,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: wm,
-            start: 'top 95%',
-            once: true,
-          },
+          scrollTrigger: { trigger: wm, start: 'top 95%', once: true },
         }
       );
     },
@@ -61,17 +57,18 @@ export const FooterSection: React.FC = () => {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden border-t border-white/10 bg-[#050B14] px-6 pb-10 pt-20 text-[#F6F1E7] sm:px-12"
+      className="relative overflow-hidden border-t border-black/10 bg-[#EFE6D6] px-6 pb-10 pt-20 text-[#050B14] dark:border-white/10 dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Newsletter band */}
-        <div className="grid items-end gap-8 border-b border-white/10 pb-14 lg:grid-cols-12">
+        <div className="grid items-end gap-8 border-b border-black/10 pb-14 dark:border-white/10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#D9A55B]">Newsletter</p>
-            <h2 className="font-editorial fluid-h2 mt-2 text-[#F6F1E7]">
-              {BRAND_INFO.newsletterTitle}
-            </h2>
-            <p className="mt-2 text-sm text-[#A3C4C7]">{BRAND_INFO.newsletterSubtitle}</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#AD772E] dark:text-[#D9A55B]">
+              Newsletter
+            </p>
+            <h2 className="font-editorial fluid-h2 mt-2">{BRAND_INFO.newsletterTitle}</h2>
+            <p className="mt-2 text-sm text-[#0E3A47] dark:text-[#A3C4C7]">
+              {BRAND_INFO.newsletterSubtitle}
+            </p>
           </div>
 
           <form onSubmit={handleSignup} className="lg:col-span-6">
@@ -83,13 +80,13 @@ export const FooterSection: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
                 aria-label="Newsletter email address"
-                className="flex-1 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm text-[#F6F1E7] placeholder:text-white/40 focus:border-[#D9A55B] focus:outline-none"
+                className="flex-1 rounded-full border border-black/15 bg-white/70 px-6 py-3.5 text-sm text-[#050B14] placeholder:text-[#050B14]/45 focus:border-[#AD772E] focus:outline-none dark:border-white/20 dark:bg-white/[0.04] dark:text-[#F6F1E7] dark:placeholder:text-white/40 dark:focus:border-[#D9A55B]"
               />
               <Magnetic>
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D9A55B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#050B14]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#050B14] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]"
                 >
                   <AsyncActionContent
                     state={status === 'loading' ? 'loading' : status === 'success' ? 'success' : 'idle'}
@@ -101,8 +98,11 @@ export const FooterSection: React.FC = () => {
             </div>
             {msg && (
               <p
-                className={`mt-2 text-xs ${status === 'error' ? 'text-red-300' : 'text-[#A3C4C7]'
-                  }`}
+                className={`mt-2 text-xs ${
+                  status === 'error'
+                    ? 'text-red-700 dark:text-red-300'
+                    : 'text-[#0E3A47] dark:text-[#A3C4C7]'
+                }`}
               >
                 {msg}
               </p>
@@ -110,39 +110,44 @@ export const FooterSection: React.FC = () => {
           </form>
         </div>
 
-        {/* Columns */}
         <div className="grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">Contact</p>
-            <p className="max-w-md leading-relaxed text-[#E9DCC6]/80">{BRAND_INFO.address}</p>
+            <p className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
+              Contact
+            </p>
+            <p className="max-w-md leading-relaxed text-[#050B14]/80 dark:text-[#E9DCC6]/80">
+              {BRAND_INFO.address}
+            </p>
             <p>
-              <a href={`mailto:${BRAND_INFO.email}`} className="link-underline text-[#F6F1E7]">
+              <a href={`mailto:${BRAND_INFO.email}`} className="link-underline">
                 {BRAND_INFO.email}
               </a>
             </p>
-            <p className="text-[#A3C4C7]">Hours: {BRAND_INFO.hours}</p>
+            <p className="text-[#0E3A47] dark:text-[#A3C4C7]">Hours: {BRAND_INFO.hours}</p>
           </div>
 
           <div className="space-y-2.5 lg:col-span-2">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">About</p>
-            <ul className="space-y-2 text-[#E9DCC6]/80">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
+              About
+            </p>
+            <ul className="space-y-2 text-[#050B14]/80 dark:text-[#E9DCC6]/80">
               <li>
-                <button type="button" onClick={() => navigate('/about')} className="link-underline">
+                <button type="button" onClick={(e) => navigate('/about', { event: e })} className="link-underline">
                   About Us
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('/privacy')} className="link-underline">
+                <button type="button" onClick={(e) => navigate('/privacy', { event: e })} className="link-underline">
                   Privacy Policy
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('/terms')} className="link-underline">
+                <button type="button" onClick={(e) => navigate('/terms', { event: e })} className="link-underline">
                   Terms &amp; Conditions
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('/contact')} className="link-underline">
+                <button type="button" onClick={(e) => navigate('/contact', { event: e })} className="link-underline">
                   Contact Us
                 </button>
               </li>
@@ -150,8 +155,10 @@ export const FooterSection: React.FC = () => {
           </div>
 
           <div className="space-y-2.5 lg:col-span-2">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">My Account</p>
-            <ul className="space-y-2 text-[#E9DCC6]/80">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
+              My Account
+            </p>
+            <ul className="space-y-2 text-[#050B14]/80 dark:text-[#E9DCC6]/80">
               <li>
                 <button type="button" onClick={() => openAuth('login')} className="link-underline">
                   Sign In
@@ -165,14 +172,14 @@ export const FooterSection: React.FC = () => {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigate('/track-order')}
+                  onClick={(e) => navigate('/track-order', { event: e })}
                   className="link-underline"
                 >
                   Track My Order
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigate('/blog')} className="link-underline">
+                <button type="button" onClick={(e) => navigate('/blog', { event: e })} className="link-underline">
                   Fragrance Blog
                 </button>
               </li>
@@ -180,19 +187,20 @@ export const FooterSection: React.FC = () => {
           </div>
 
           <div className="space-y-3 lg:col-span-3">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">Payments</p>
-            <p className="text-[#E9DCC6]/85">{BRAND_INFO.paymentsText}</p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D9A55B]/35 bg-[#0E3A47]/30 px-4 py-2 text-xs text-[#E9DCC6]">
-              <ShieldCheck className="h-4 w-4 text-[#D9A55B]" />
+            <p className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
+              Payments
+            </p>
+            <p className="text-[#050B14]/85 dark:text-[#E9DCC6]/85">{BRAND_INFO.paymentsText}</p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#AD772E]/35 bg-[#DCE8EA]/70 px-4 py-2 text-xs text-[#050B14] dark:border-[#D9A55B]/35 dark:bg-[#0E3A47]/30 dark:text-[#E9DCC6]">
+              <ShieldCheck className="h-4 w-4 text-[#AD772E] dark:text-[#D9A55B]" />
               <span>{BRAND_INFO.paymentsBadge}</span>
             </div>
           </div>
         </div>
 
-        {/* Giant 3D Reveal Wordmark + Real Logo */}
         <div
           ref={wordmarkRef}
-          className="flex flex-col items-center overflow-hidden border-t border-white/10 pt-10 text-center"
+          className="flex flex-col items-center overflow-hidden border-t border-black/10 pt-10 text-center dark:border-white/10"
         >
           <img
             src={BRAND_INFO.logoFull}
@@ -201,12 +209,12 @@ export const FooterSection: React.FC = () => {
             height={92}
             loading="lazy"
             decoding="async"
-            className="mb-6 h-12 w-auto object-contain opacity-90 sm:h-16"
+            className="logo-adaptive mb-6 h-12 w-auto object-contain opacity-90 sm:h-16"
           />
           <Wordmark3D variant="footer" />
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-[#A3C4C7]/70 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-[#0E3A47]/80 dark:text-[#A3C4C7]/70 sm:flex-row">
           <span>{BRAND_INFO.copyright}</span>
           <span>{BRAND_INFO.credit}</span>
         </div>

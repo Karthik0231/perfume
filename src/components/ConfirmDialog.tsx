@@ -9,23 +9,23 @@ export const ConfirmDialog: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[85] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[85] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm dark:bg-black/75"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="confirm-title"
     >
-      <div className="glass-ui w-full max-w-sm rounded-3xl border border-[#E9DCC6]/20 bg-[#050B14]/95 p-6 text-[#F6F1E7]">
+      <div className="glass-ui w-full max-w-sm rounded-3xl border border-black/15 bg-[#F6F1E7]/95 p-6 text-[#050B14] dark:border-[#E9DCC6]/20 dark:bg-[#050B14]/95 dark:text-[#F6F1E7]">
         <h2 id="confirm-title" className="font-editorial text-2xl">
           {confirmDialog.title || 'Confirm Action'}
         </h2>
-        <p className="mt-2 text-sm text-[#A3C4C7]">
+        <p className="mt-2 text-sm text-[#0E3A47] dark:text-[#A3C4C7]">
           {confirmDialog.message || 'Are you sure you want to proceed?'}
         </p>
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
             onClick={closeConfirm}
-            className="rounded-full border border-white/20 px-5 py-2 text-xs uppercase tracking-[0.18em] text-[#E9DCC6] hover:border-white/40"
+            className="rounded-full border border-black/20 px-5 py-2 text-xs uppercase tracking-[0.18em] dark:border-white/20 dark:text-[#E9DCC6]"
           >
             Cancel
           </button>
@@ -35,7 +35,7 @@ export const ConfirmDialog: React.FC = () => {
               confirmDialog.onConfirm();
               closeConfirm();
             }}
-            className="rounded-full bg-[#D9A55B] px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#050B14]"
+            className="rounded-full bg-[#050B14] px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]"
           >
             Confirm
           </button>

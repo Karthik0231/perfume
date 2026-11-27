@@ -6,12 +6,12 @@ import { useUIStore } from '@/store/useUIStore';
 const ORBIT_R = 142;
 const ORBIT_CIRC = 2 * Math.PI * ORBIT_R;
 
-/**
- * Centered 3-circle connected orbital Fragrance Notes Journey:
- * - Left: active phase header & title
- * - Center: 3 circular ingredient nodes connected by a continuous progressive gold ring -> converge forward into Kadal bottle
- * - Right: active note pills & scent story
- */
+const LIGHT_GRADIENTS = [
+  'radial-gradient(circle at 50% 45%, rgba(163, 196, 199, 0.45), rgba(220, 232, 234, 0.72) 50%, #F6F1E7 88%)',
+  'radial-gradient(circle at 50% 45%, rgba(14, 58, 71, 0.16), rgba(226, 234, 232, 0.75) 52%, #F6F1E7 90%)',
+  'radial-gradient(circle at 50% 45%, rgba(217, 165, 91, 0.25), rgba(239, 229, 212, 0.75) 52%, #F6F1E7 88%)',
+];
+
 export const NotesJourneySection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const progressArcRef = useRef<SVGCircleElement>(null);
@@ -25,8 +25,9 @@ export const NotesJourneySection: React.FC = () => {
   const rightFinalRef = useRef<HTMLDivElement>(null);
   const bgRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const [activeStep, setActiveStep] = useState(0); // 0=Top, 1=Middle, 2=Base, 3=Kadal
+  const [activeStep, setActiveStep] = useState(0);
   const tierProfile = useUIStore((s) => s.tierProfile);
+  const theme = useUIStore((s) => s.theme);
 
   useGSAP(
     () => {
@@ -51,7 +52,6 @@ export const NotesJourneySection: React.FC = () => {
         if (rightFinalRef.current) gsap.set(rightFinalRef.current, { opacity: 0, y: 18 });
         if (finalBottleRef.current) gsap.set(finalBottleRef.current, { opacity: 0, scale: 0.65 });
 
-        // Continuous line starts cleanly at Node 0 (12 o'clock) with initial 10% glow arc
         gsap.set(arc, {
           strokeDasharray: ORBIT_CIRC,
           strokeDashoffset: ORBIT_CIRC * 0.94,
@@ -92,7 +92,6 @@ export const NotesJourneySection: React.FC = () => {
             },
           });
 
-          // 0 -> 1: Smooth continuous line sweep 12 o'clock -> 4 o'clock (120deg = 33.3% circle)
           tl.to(arc, { strokeDashoffset: ORBIT_CIRC * 0.667, duration: 0.65, ease: 'none' }, 0.15)
             .to(trackerArmRef.current, { rotation: 120, duration: 0.65, ease: 'none' }, 0.15)
             .to([leftCopyRefs.current[0], rightCopyRefs.current[0]], { opacity: 0, y: -16, duration: 0.25 }, 0.45)
@@ -102,7 +101,6 @@ export const NotesJourneySection: React.FC = () => {
             .to(centerImgRefs.current[1], { opacity: 1, scale: 1, duration: 0.35 }, 0.6)
             .to([leftCopyRefs.current[1], rightCopyRefs.current[1]], { opacity: 1, y: 0, duration: 0.35 }, 0.6)
 
-            // 1 -> 2: Continuous line sweep 4 o'clock -> 8 o'clock (240deg = 66.7% circle)
             .to(arc, { strokeDashoffset: ORBIT_CIRC * 0.333, duration: 0.65, ease: 'none' }, 0.95)
             .to(trackerArmRef.current, { rotation: 240, duration: 0.65, ease: 'none' }, 0.95)
             .to([leftCopyRefs.current[1], rightCopyRefs.current[1]], { opacity: 0, y: -16, duration: 0.25 }, 1.25)
@@ -112,7 +110,6 @@ export const NotesJourneySection: React.FC = () => {
             .to(centerImgRefs.current[2], { opacity: 1, scale: 1, duration: 0.35 }, 1.4)
             .to([leftCopyRefs.current[2], rightCopyRefs.current[2]], { opacity: 1, y: 0, duration: 0.35 }, 1.4)
 
-            // 2 -> 3: Complete full 360° circle, bring all 3 circles forward to center, merge into Kadal
             .to(arc, { strokeDashoffset: 0, duration: 0.45, ease: 'none' }, 1.75)
             .to(trackerArmRef.current, { rotation: 360, opacity: 0, duration: 0.45, ease: 'none' }, 1.75)
             .to([leftCopyRefs.current[2], rightCopyRefs.current[2]], { opacity: 0, y: -16, duration: 0.25 }, 1.95)
@@ -153,16 +150,19 @@ export const NotesJourneySection: React.FC = () => {
   );
 
   const nodePositions = [
-    'left-1/2 -top-4 -translate-x-1/2', // 0: Top (12 o'clock)
-    'bottom-[9%] -right-3 sm:right-0', // 1: Middle (4 o'clock)
-    'bottom-[9%] -left-3 sm:left-0', // 2: Base (8 o'clock)
+    'left-1/2 -top-4 -translate-x-1/2',
+    'bottom-[9%] -right-3 sm:right-0',
+    'bottom-[9%] -left-3 sm:left-0',
   ];
+
+  const goldStroke = theme === 'light' ? '#AD772E' : '#D9A55B';
+  const trackStroke = theme === 'light' ? 'rgba(5, 11, 20, 0.14)' : 'rgba(233, 220, 198, 0.14)';
 
   return (
     <section
       ref={sectionRef}
       aria-label="Fragrance Notes Journey"
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#050B14] px-5 py-14 sm:px-10"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#F6F1E7] px-5 py-14 dark:bg-[#050B14] sm:px-10"
     >
       {NOTE_PHASES.map((phase, idx) => (
         <div
@@ -172,14 +172,13 @@ export const NotesJourneySection: React.FC = () => {
           }}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: phase.gradient }}
+          style={{ background: theme === 'light' ? LIGHT_GRADIENTS[idx] : phase.gradient }}
         />
       ))}
 
       <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-12 lg:gap-8">
-        {/* LEFT: Phase Title & Movement */}
         <div className="order-1 text-center lg:col-span-3 lg:text-left">
-          <p className="mb-2 text-[11px] uppercase tracking-[0.3em] text-[#D9A55B]">
+          <p className="mb-2 text-[11px] uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
             02 — Scent Alchemy
           </p>
           <div className="relative min-h-[82px] lg:min-h-[140px]">
@@ -195,10 +194,10 @@ export const NotesJourneySection: React.FC = () => {
                     : 'absolute inset-0 flex flex-col justify-center'
                 }
               >
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#A3C4C7]">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#0E3A47] dark:text-[#A3C4C7]">
                   {phase.label}
                 </span>
-                <h2 className="font-editorial mt-1 text-3xl text-[#F6F1E7] sm:text-5xl">
+                <h2 className="font-editorial mt-1 text-3xl text-[#050B14] dark:text-[#F6F1E7] sm:text-5xl">
                   {phase.phaseTitle}
                 </h2>
               </div>
@@ -212,17 +211,16 @@ export const NotesJourneySection: React.FC = () => {
                   : 'absolute inset-0 flex flex-col justify-center opacity-0'
               }
             >
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#D9A55B]">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#AD772E] dark:text-[#D9A55B]">
                 All Notes United
               </span>
-              <h2 className="font-editorial mt-1 text-4xl text-[#F6F1E7] sm:text-5xl">
+              <h2 className="font-editorial mt-1 text-4xl text-[#050B14] dark:text-[#F6F1E7] sm:text-5xl">
                 {KADAL_PRODUCT.name}
               </h2>
             </div>
           </div>
         </div>
 
-        {/* CENTER: 3 Connected Image Circles + Continuous SVG Orbit -> Kadal */}
         <div className="order-2 flex items-center justify-center lg:col-span-6">
           <div className="relative flex h-[290px] w-[290px] items-center justify-center sm:h-[420px] sm:w-[420px]">
             <svg viewBox="0 0 360 360" className="pointer-events-none absolute inset-0 h-full w-full">
@@ -231,34 +229,31 @@ export const NotesJourneySection: React.FC = () => {
                 cy="180"
                 r={ORBIT_R}
                 fill="none"
-                stroke="rgba(233, 220, 198, 0.14)"
+                stroke={trackStroke}
                 strokeWidth="1.5"
                 strokeDasharray="5 5"
               />
-              {/* Continuous unbroken progress ring starting at 12 o'clock */}
               <circle
                 ref={progressArcRef}
                 cx="180"
                 cy="180"
                 r={ORBIT_R}
                 fill="none"
-                stroke="#D9A55B"
+                stroke={goldStroke}
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 transform="rotate(-90 180 180)"
               />
             </svg>
 
-            {/* Smooth orbiting head dot synchronized with progress arc */}
             <div
               ref={trackerArmRef}
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 will-change-transform"
             >
-              <span className="absolute left-1/2 top-[10.5%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D9A55B] shadow-[0_0_14px_#D9A55B]" />
+              <span className="absolute left-1/2 top-[10.5%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#AD772E] shadow-[0_0_14px_#AD772E] dark:bg-[#D9A55B] dark:shadow-[0_0_14px_#D9A55B]" />
             </div>
 
-            {/* 3 Small Circular Nodes with Ingredient Images (NO text inside!) */}
             {NOTE_PHASES.map((phase, idx) => {
               const isSelected = activeStep === idx;
               return (
@@ -271,8 +266,8 @@ export const NotesJourneySection: React.FC = () => {
                     nodePositions[idx]
                   } ${
                     isSelected
-                      ? 'h-20 w-20 scale-110 border-[#D9A55B] bg-[#0E3A47] shadow-[0_0_30px_rgba(217,165,91,0.42)] sm:h-24 sm:w-24'
-                      : 'h-16 w-16 border-white/25 bg-[#050B14]/90 opacity-75 sm:h-20 sm:w-20'
+                      ? 'h-20 w-20 scale-110 border-[#AD772E] bg-[#DCE8EA] shadow-[0_0_28px_rgba(173,119,46,0.35)] dark:border-[#D9A55B] dark:bg-[#0E3A47] dark:shadow-[0_0_30px_rgba(217,165,91,0.42)] sm:h-24 sm:w-24'
+                      : 'h-16 w-16 border-[#050B14]/20 bg-[#F6F1E7]/95 opacity-80 dark:border-white/25 dark:bg-[#050B14]/90 dark:opacity-75 sm:h-20 sm:w-20'
                   }`}
                 >
                   <img
@@ -290,8 +285,7 @@ export const NotesJourneySection: React.FC = () => {
               );
             })}
 
-            {/* Center Focal Circle */}
-            <div className="relative z-10 flex h-[172px] w-[172px] items-center justify-center overflow-hidden rounded-full border border-[#D9A55B]/35 bg-[#050B14]/80 shadow-[inset_0_0_40px_rgba(14,58,71,0.55)] backdrop-blur-md sm:h-[250px] sm:w-[250px]">
+            <div className="relative z-10 flex h-[172px] w-[172px] items-center justify-center overflow-hidden rounded-full border border-[#AD772E]/35 bg-[#F6F1E7]/85 shadow-[inset_0_0_32px_rgba(163,196,199,0.4)] backdrop-blur-md dark:border-[#D9A55B]/35 dark:bg-[#050B14]/80 dark:shadow-[inset_0_0_40px_rgba(14,58,71,0.55)] sm:h-[250px] sm:w-[250px]">
               {NOTE_PHASES.map((phase, idx) => (
                 <img
                   key={phase.id}
@@ -328,7 +322,6 @@ export const NotesJourneySection: React.FC = () => {
           </div>
         </div>
 
-        {/* RIGHT: Active Note Pills & Scent Description */}
         <div className="order-3 text-center lg:col-span-3 lg:text-left">
           <div className="relative min-h-[125px] lg:min-h-[180px]">
             {NOTE_PHASES.map((phase, idx) => (
@@ -347,13 +340,13 @@ export const NotesJourneySection: React.FC = () => {
                   {phase.notes.map((note) => (
                     <span
                       key={note}
-                      className="rounded-full border border-[#D9A55B]/35 bg-[#0E3A47]/40 px-3.5 py-1 text-xs uppercase tracking-[0.16em] text-[#F6F1E7]"
+                      className="rounded-full border border-[#AD772E]/35 bg-[#DCE8EA]/60 px-3.5 py-1 text-xs uppercase tracking-[0.16em] text-[#050B14] dark:border-[#D9A55B]/35 dark:bg-[#0E3A47]/40 dark:text-[#F6F1E7]"
                     >
                       {note}
                     </span>
                   ))}
                 </div>
-                <p className="mx-auto mt-3.5 max-w-xs text-sm leading-relaxed text-[#E9DCC6]/85 lg:mx-0">
+                <p className="mx-auto mt-3.5 max-w-xs text-sm leading-relaxed text-[#050B14]/80 dark:text-[#E9DCC6]/85 lg:mx-0">
                   {phase.description}
                 </p>
               </div>
@@ -367,10 +360,10 @@ export const NotesJourneySection: React.FC = () => {
                   : 'absolute inset-0 flex flex-col justify-center opacity-0'
               }
             >
-              <span className="text-xs uppercase tracking-[0.22em] text-[#A3C4C7]">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#0E3A47] dark:text-[#A3C4C7]">
                 {KADAL_PRODUCT.subtitle}
               </span>
-              <p className="mx-auto mt-2.5 max-w-xs text-sm leading-relaxed text-[#E9DCC6]/90 lg:mx-0">
+              <p className="mx-auto mt-2.5 max-w-xs text-sm leading-relaxed text-[#050B14]/85 dark:text-[#E9DCC6]/90 lg:mx-0">
                 {KADAL_PRODUCT.whatItSmellsLike}
               </p>
             </div>

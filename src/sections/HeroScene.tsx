@@ -25,6 +25,7 @@ export const HeroScene: React.FC = () => {
 
   const preloaderDone = useUIStore((s) => s.preloaderDone);
   const tierProfile = useUIStore((s) => s.tierProfile);
+  const theme = useUIStore((s) => s.theme);
   const addItem = useCartStore((s) => s.addItem);
   const navigate = useTransitionNavigate();
 
@@ -90,7 +91,6 @@ export const HeroScene: React.FC = () => {
     { scope: sectionRef, dependencies: [preloaderDone, tierProfile.reducedMotion] }
   );
 
-  // Tightened scroll-driven zoom-through choreography (no dead blank gaps)
   useGSAP(
     () => {
       const section = sectionRef.current;
@@ -190,35 +190,53 @@ export const HeroScene: React.FC = () => {
     { scope: sectionRef, dependencies: [tierProfile] }
   );
 
+  const heroSrc = theme === 'light' ? '/assets/hero-ocean-day.webp' : '/assets/hero-ocean-mist.webp';
+  const heroSrcSet =
+    theme === 'light'
+      ? '/assets/hero-ocean-day-480.webp 480w, /assets/hero-ocean-day-960.webp 960w, /assets/hero-ocean-day.webp 1408w'
+      : '/assets/hero-ocean-mist-480.webp 480w, /assets/hero-ocean-mist-960.webp 960w, /assets/hero-ocean-mist.webp 1408w';
+
   return (
     <section
       ref={sectionRef}
       aria-label="Kundaroma Signature Scent — Kadal"
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#050B14] px-4 pt-16 sm:px-8"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#F6F1E7] px-4 pt-16 dark:bg-[#050B14] sm:px-8"
     >
       <img
         ref={mistLayerRef}
-        src="/assets/hero-ocean-mist.webp"
-        srcSet="/assets/hero-ocean-mist-480.webp 480w, /assets/hero-ocean-mist-960.webp 960w, /assets/hero-ocean-mist.webp 1408w"
+        src={heroSrc}
+        srcSet={heroSrcSet}
         sizes="100vw"
-        alt="Midnight coastal ocean waves and sea mist"
+        alt="Coastal ocean waves and sea mist"
         width={1408}
         height={768}
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 will-change-transform"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 will-change-transform dark:opacity-35"
+      />
+
+      {/* Light-mode sunlit sand veil at bottom for button readability */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F6F1E7]/50 via-transparent to-[#F6F1E7]/80 dark:hidden"
       />
 
       <div
         ref={bgOceanRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E3A47] via-[#0A2C37] to-[#050B14] opacity-0"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#DCE8EA] via-[#E9DCC6] to-[#F6F1E7] opacity-0 dark:from-[#0E3A47] dark:via-[#0A2C37] dark:to-[#050B14]"
       />
 
       <div
         ref={portalGlowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute h-[52vmin] w-[52vmin] rounded-full bg-[radial-gradient(circle,rgba(14,58,71,0.75)_0%,rgba(217,165,91,0.18)_45%,transparent_72%)] opacity-35"
+        className="pointer-events-none absolute h-[52vmin] w-[52vmin] rounded-full opacity-35"
+        style={{
+          background:
+            theme === 'light'
+              ? 'radial-gradient(circle, rgba(163,196,199,0.55) 0%, rgba(217,165,91,0.2) 45%, transparent 72%)'
+              : 'radial-gradient(circle, rgba(14,58,71,0.75) 0%, rgba(217,165,91,0.18) 45%, transparent 72%)',
+        }}
       />
 
       {tierProfile.enableParticles && (
@@ -227,11 +245,11 @@ export const HeroScene: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-45 will-change-transform"
         >
-          <span className="absolute left-[14%] top-[24%] h-1.5 w-1.5 rounded-full bg-[#A3C4C7]/70" />
-          <span className="absolute left-[82%] top-[28%] h-2 w-2 rounded-full bg-[#D9A55B]/60" />
-          <span className="absolute left-[22%] top-[72%] h-2 w-2 rounded-full bg-[#E9DCC6]/40" />
-          <span className="absolute left-[76%] top-[68%] h-1.5 w-1.5 rounded-full bg-[#A3C4C7]/60" />
-          <span className="absolute left-[58%] top-[18%] h-1 w-1 rounded-full bg-[#F6F1E7]/50" />
+          <span className="absolute left-[14%] top-[24%] h-1.5 w-1.5 rounded-full bg-[#0E3A47]/40 dark:bg-[#A3C4C7]/70" />
+          <span className="absolute left-[82%] top-[28%] h-2 w-2 rounded-full bg-[#AD772E]/50 dark:bg-[#D9A55B]/60" />
+          <span className="absolute left-[22%] top-[72%] h-2 w-2 rounded-full bg-[#0E3A47]/30 dark:bg-[#E9DCC6]/40" />
+          <span className="absolute left-[76%] top-[68%] h-1.5 w-1.5 rounded-full bg-[#0E3A47]/40 dark:bg-[#A3C4C7]/60" />
+          <span className="absolute left-[58%] top-[18%] h-1 w-1 rounded-full bg-[#AD772E]/40 dark:bg-[#F6F1E7]/50" />
         </div>
       )}
 
@@ -255,7 +273,7 @@ export const HeroScene: React.FC = () => {
             height={1200}
             loading="eager"
             decoding="async"
-            className="h-[46svh] max-h-[540px] w-auto object-contain drop-shadow-[0_32px_65px_rgba(0,0,0,0.75)] sm:h-[60svh]"
+            className="h-[46svh] max-h-[540px] w-auto object-contain drop-shadow-[0_24px_45px_rgba(5,11,20,0.28)] dark:drop-shadow-[0_32px_65px_rgba(0,0,0,0.75)] sm:h-[60svh]"
           />
         </div>
       </div>
@@ -266,7 +284,7 @@ export const HeroScene: React.FC = () => {
       >
         <div className="flex flex-col items-center gap-2.5 sm:items-start">
           <FounderBadge onClick={(e) => navigate('/about', { event: e })} />
-          <p className="max-w-sm text-center text-xs leading-relaxed text-[#E9DCC6]/80 sm:text-left sm:text-sm">
+          <p className="max-w-sm text-center text-xs leading-relaxed text-[#050B14]/80 dark:text-[#E9DCC6]/80 sm:text-left sm:text-sm">
             {KADAL_PRODUCT.description}
           </p>
         </div>
@@ -276,7 +294,7 @@ export const HeroScene: React.FC = () => {
             <button
               type="button"
               onClick={() => addItem(KADAL_PRODUCT, 1)}
-              className="min-h-[46px] rounded-full bg-[#D9A55B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-transform hover:scale-[1.03]"
+              className="min-h-[46px] rounded-full bg-[#050B14] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#F6F1E7] transition-transform hover:scale-[1.03] dark:bg-[#D9A55B] dark:text-[#050B14]"
             >
               Buy Now · {KADAL_PRODUCT.currency} {KADAL_PRODUCT.price}
             </button>
@@ -291,9 +309,9 @@ export const HeroScene: React.FC = () => {
                   productImage: KADAL_PRODUCT.image,
                 })
               }
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#E9DCC6]/30 bg-[#050B14]/65 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#F6F1E7] backdrop-blur-md transition-colors hover:border-[#D9A55B]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#050B14]/25 bg-[#F6F1E7]/75 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#050B14] backdrop-blur-md transition-colors hover:border-[#AD772E] dark:border-[#E9DCC6]/30 dark:bg-[#050B14]/65 dark:text-[#F6F1E7] dark:hover:border-[#D9A55B]"
             >
-              Explore Kadal <ArrowDownRight className="h-3.5 w-3.5 text-[#D9A55B]" />
+              Explore Kadal <ArrowDownRight className="h-3.5 w-3.5 text-[#AD772E] dark:text-[#D9A55B]" />
             </button>
           </Magnetic>
         </div>

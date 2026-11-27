@@ -13,7 +13,7 @@ const EXTRUSION_COUNT = 14;
 
 /**
  * Sculpted 3D-extruded "KUNDAROMA" wordmark built with 14 CSS 3D translateZ layers
- * shaded from warm sand/gold highlight on the face into deep ocean teal & navy depth.
+ * shaded cleanly for both Dark (midnight navy/gold) and Light (warm limestone/ocean teal) themes.
  */
 export const Wordmark3D: React.FC<Wordmark3DProps> = ({
   leftRef,
@@ -24,6 +24,7 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({
   const internalRef = useRef<HTMLDivElement>(null);
   const tiltRef = sceneRef || internalRef;
   const { tier, isTouch, reducedMotion } = useUIStore((s) => s.tierProfile);
+  const theme = useUIStore((s) => s.theme);
 
   const layers = tier === 'low' || reducedMotion ? 1 : EXTRUSION_COUNT;
 
@@ -77,15 +78,29 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({
 
   const getLayerColor = (i: number) => {
     if (i === 0) return undefined;
+    if (theme === 'light') {
+      if (i <= 3) return variant === 'footer' ? 'rgba(173, 119, 46, 0.25)' : 'rgba(163, 196, 199, 0.65)';
+      if (i <= 8) return 'rgba(14, 58, 71, 0.28)';
+      return 'rgba(203, 189, 166, 0.65)';
+    }
     if (i <= 3) return variant === 'footer' ? 'rgba(217, 165, 91, 0.32)' : 'rgba(217, 165, 91, 0.52)';
     if (i <= 8) return 'rgba(14, 58, 71, 0.72)';
     return 'rgba(5, 11, 20, 0.9)';
   };
 
   const leftFaceClass =
-    variant === 'footer' ? 'relative z-20 text-[#E9DCC6]/40' : 'relative z-20 text-[#E9DCC6]';
+    variant === 'footer'
+      ? 'relative z-20 text-[#0E3A47]/45 dark:text-[#E9DCC6]/40'
+      : 'relative z-20 text-[#0E3A47] dark:text-[#E9DCC6]';
   const rightFaceClass =
-    variant === 'footer' ? 'relative z-20 text-[#D9A55B]/45' : 'relative z-20 text-[#D9A55B]';
+    variant === 'footer'
+      ? 'relative z-20 text-[#AD772E]/55 dark:text-[#D9A55B]/45'
+      : 'relative z-20 text-[#AD772E] dark:text-[#D9A55B]';
+
+  const shadowStyle =
+    theme === 'light'
+      ? '0 10px 26px rgba(14, 58, 71, 0.14)'
+      : '0 10px 30px rgba(5, 11, 20, 0.65)';
 
   return (
     <div
@@ -116,7 +131,7 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({
                 style={{
                   transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
                   color: getLayerColor(i),
-                  textShadow: isFront ? '0 10px 30px rgba(5, 11, 20, 0.65)' : undefined,
+                  textShadow: isFront ? shadowStyle : undefined,
                 }}
               >
                 KUNDA
@@ -143,7 +158,7 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({
                 style={{
                   transform: `translate3d(0, 0, ${isFront ? 2 : z}px)`,
                   color: getLayerColor(i),
-                  textShadow: isFront ? '0 10px 30px rgba(5, 11, 20, 0.65)' : undefined,
+                  textShadow: isFront ? shadowStyle : undefined,
                 }}
               >
                 ROMA
@@ -155,8 +170,14 @@ export const Wordmark3D: React.FC<Wordmark3DProps> = ({
         {layers > 1 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-8 left-1/2 h-10 w-[85%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(5,11,20,0.85)_0%,transparent_72%)] opacity-70"
-            style={{ transform: 'translateX(-50%) rotateX(80deg) translateZ(-40px)' }}
+            className="pointer-events-none absolute -bottom-8 left-1/2 h-10 w-[85%] -translate-x-1/2 rounded-full opacity-70"
+            style={{
+              background:
+                theme === 'light'
+                  ? 'radial-gradient(ellipse at center, rgba(14,58,71,0.22) 0%, transparent 72%)'
+                  : 'radial-gradient(ellipse at center, rgba(5,11,20,0.85) 0%, transparent 72%)',
+              transform: 'translateX(-50%) rotateX(80deg) translateZ(-40px)',
+            }}
           />
         )}
       </div>

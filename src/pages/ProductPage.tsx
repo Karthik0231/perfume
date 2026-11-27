@@ -37,11 +37,10 @@ const ProductPage: React.FC = () => {
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
 
-      <section className="min-h-[100svh] bg-[#050B14] px-5 pb-32 pt-28 sm:px-12 sm:pb-24 sm:pt-32">
+      <section className="min-h-[100svh] bg-[#F6F1E7] px-5 pb-32 pt-28 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:pb-24 sm:pt-32">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
-          {/* Gallery */}
           <div className="lg:col-span-6">
-            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[2.25rem] bg-gradient-to-b from-[#0E3A47]/40 to-[#050B14] p-8">
+            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[2.25rem] bg-gradient-to-b from-[#DCE8EA]/75 to-[#EFE5D4]/65 p-8 dark:from-[#0E3A47]/40 dark:to-[#050B14]">
               <img
                 data-shared-bottle
                 src={selectedImage}
@@ -56,10 +55,11 @@ const ProductPage: React.FC = () => {
                   type="button"
                   onClick={() => setSelectedImage(img)}
                   aria-label={`Select gallery image ${i + 1}`}
-                  className={`h-20 w-20 overflow-hidden rounded-2xl border p-1 transition-colors ${selectedImage === img
-                    ? 'border-[#D9A55B] bg-[#0E3A47]/40'
-                    : 'border-white/10 bg-white/[0.02]'
-                    }`}
+                  className={`h-20 w-20 overflow-hidden rounded-2xl border p-1 transition-colors ${
+                    selectedImage === img
+                      ? 'border-[#AD772E] bg-[#DCE8EA]/60 dark:border-[#D9A55B] dark:bg-[#0E3A47]/40'
+                      : 'border-black/10 bg-black/[0.02] dark:border-white/10 dark:bg-white/[0.02]'
+                  }`}
                 >
                   <img
                     src={img}
@@ -71,57 +71,51 @@ const ProductPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Product Details */}
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs uppercase tracking-[0.28em] text-[#A3C4C7]">
+              <span className="text-xs uppercase tracking-[0.28em] text-[#0E3A47] dark:text-[#A3C4C7]">
                 {product.brand}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#D9A55B]/45 bg-[#D9A55B]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9A55B]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#AD772E]/45 bg-[#AD772E]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AD772E] dark:border-[#D9A55B]/45 dark:bg-[#D9A55B]/10 dark:text-[#D9A55B]">
                 {product.discountLabel}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">
-                <Check className="h-3.5 w-3.5 text-[#D9A55B]" /> In Stock
+              <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                <Check className="h-3.5 w-3.5 text-[#AD772E] dark:text-[#D9A55B]" /> In Stock
               </span>
             </div>
 
-            <SplitReveal as="h1" className="font-editorial fluid-h1 mt-3 text-[#F6F1E7]">
+            <SplitReveal as="h1" className="font-editorial fluid-h1 mt-3">
               {product.name}
             </SplitReveal>
-            <p className="mt-1 text-sm uppercase tracking-[0.2em] text-[#A3C4C7]">
+            <p className="mt-1 text-sm uppercase tracking-[0.2em] text-[#0E3A47] dark:text-[#A3C4C7]">
               {product.subtitle}
             </p>
 
             <div className="mt-5 flex items-baseline gap-4">
-              <span className="font-editorial text-4xl text-[#D9A55B] sm:text-5xl">
+              <span className="font-editorial text-4xl text-[#AD772E] dark:text-[#D9A55B] sm:text-5xl">
                 {product.currency} {product.price}
               </span>
-              <span className="text-lg text-white/40 line-through">
+              <span className="text-lg opacity-40 line-through">
                 {product.currency} {product.originalPrice}
               </span>
             </div>
 
-            <p className="mt-5 text-base leading-relaxed text-[#E9DCC6]">
-              {product.description}
-            </p>
+            <p className="mt-5 text-base leading-relaxed opacity-90">{product.description}</p>
 
-            <div className="mt-5 space-y-2 border-t border-white/10 pt-5">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">
+            <div className="mt-5 space-y-2 border-t border-black/10 pt-5 dark:border-white/10">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
                 What it smells like
               </p>
-              <p className="text-sm leading-relaxed text-[#E9DCC6]/85">
-                {product.whatItSmellsLike}
-              </p>
+              <p className="text-sm leading-relaxed opacity-85">{product.whatItSmellsLike}</p>
             </div>
 
-            {/* Quantity + Actions (44px+ touch targets) */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <div className="flex min-h-[46px] items-center rounded-full border border-white/20 px-2">
+              <div className="flex min-h-[46px] items-center rounded-full border border-black/20 px-2 dark:border-white/20">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="flex h-10 w-10 items-center justify-center hover:text-[#D9A55B]"
+                  className="flex h-10 w-10 items-center justify-center hover:text-[#AD772E] dark:hover:text-[#D9A55B]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -130,7 +124,7 @@ const ProductPage: React.FC = () => {
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
                   aria-label="Increase quantity"
-                  className="flex h-10 w-10 items-center justify-center hover:text-[#D9A55B]"
+                  className="flex h-10 w-10 items-center justify-center hover:text-[#AD772E] dark:hover:text-[#D9A55B]"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -140,7 +134,7 @@ const ProductPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => addItem(product, quantity)}
-                  className="min-h-[46px] rounded-full border border-[#D9A55B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#D9A55B] hover:bg-[#D9A55B] hover:text-[#050B14]"
+                  className="min-h-[46px] rounded-full border border-[#AD772E] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#AD772E] hover:bg-[#AD772E] hover:text-[#F6F1E7] dark:border-[#D9A55B] dark:text-[#D9A55B] dark:hover:bg-[#D9A55B] dark:hover:text-[#050B14]"
                 >
                   Add to Cart
                 </button>
@@ -150,60 +144,67 @@ const ProductPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => addItem(product, quantity)}
-                  className="min-h-[46px] rounded-full bg-[#D9A55B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
+                  className="min-h-[46px] rounded-full bg-[#050B14] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]"
                 >
                   Buy Now
                 </button>
               </Magnetic>
             </div>
 
-            {/* Fragrance Notes */}
-            <div className="mt-10 space-y-4 border-t border-white/10 pt-8">
-              <h2 className="text-xs uppercase tracking-[0.26em] text-[#D9A55B]">
+            <div className="mt-10 space-y-4 border-t border-black/10 pt-8 dark:border-white/10">
+              <h2 className="text-xs uppercase tracking-[0.26em] text-[#AD772E] dark:text-[#D9A55B]">
                 Fragrance Notes
               </h2>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">Top Notes</p>
-                  <p className="mt-1 text-sm text-[#F6F1E7]">{product.notes.top.join(' • ')}</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                    Top Notes
+                  </p>
+                  <p className="mt-1 text-sm">{product.notes.top.join(' • ')}</p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#0E3A47] dark:text-[#A3C4C7]">
                     Middle Notes
                   </p>
-                  <p className="mt-1 text-sm text-[#F6F1E7]">{product.notes.middle.join(' • ')}</p>
+                  <p className="mt-1 text-sm">{product.notes.middle.join(' • ')}</p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#A3C4C7]">Base Notes</p>
-                  <p className="mt-1 text-sm text-[#F6F1E7]">{product.notes.base.join(' • ')}</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                    Base Notes
+                  </p>
+                  <p className="mt-1 text-sm">{product.notes.base.join(' • ')}</p>
                 </div>
               </div>
             </div>
 
-            {/* Specs & Best For */}
-            <div className="mt-8 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2">
+            <div className="mt-8 grid gap-6 border-t border-black/10 pt-8 dark:border-white/10 sm:grid-cols-2">
               <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-[#D9A55B]">Best For</p>
-                <ul className="mt-2 space-y-1.5 text-sm text-[#E9DCC6]/85">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#AD772E] dark:text-[#D9A55B]">
+                  Best For
+                </p>
+                <ul className="mt-2 space-y-1.5 text-sm opacity-85">
                   {product.bestFor.map((m) => (
                     <li key={m.label}>• {m.label}</li>
                   ))}
                 </ul>
               </div>
-              <div className="space-y-2 text-sm text-[#E9DCC6]/85">
+              <div className="space-y-2 text-sm opacity-85">
                 <p>
-                  <span className="text-[#A3C4C7]">Weight:</span> {product.weight}
+                  <span className="text-[#0E3A47] dark:text-[#A3C4C7]">Weight:</span>{' '}
+                  {product.weight}
                 </p>
                 <p>
-                  <span className="text-[#A3C4C7]">Concentration:</span> {product.concentration}
+                  <span className="text-[#0E3A47] dark:text-[#A3C4C7]">Concentration:</span>{' '}
+                  {product.concentration}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   {product.badges.map((b) => (
                     <span
                       key={b}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs"
+                      className="inline-flex items-center gap-2 rounded-full border border-black/15 px-3 py-1 text-xs dark:border-white/15"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#D9A55B]" /> {b}
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />{' '}
+                      {b}
                     </span>
                   ))}
                 </div>
@@ -212,13 +213,12 @@ const ProductPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Sticky mobile-only bottom Add-to-Cart bar */}
-        <div className="glass-ui fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between border-t border-white/15 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="glass-ui fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between border-t border-black/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-white/15 lg:hidden">
           <div>
-            <p className="font-editorial text-lg leading-none text-[#F6F1E7]">{product.name}</p>
-            <p className="mt-1 text-xs text-[#D9A55B]">
+            <p className="font-editorial text-lg leading-none">{product.name}</p>
+            <p className="mt-1 text-xs text-[#AD772E] dark:text-[#D9A55B]">
               {product.currency} {product.price}{' '}
-              <span className="ml-1 text-white/40 line-through">
+              <span className="ml-1 opacity-40 line-through">
                 {product.currency} {product.originalPrice}
               </span>
             </p>
@@ -226,7 +226,7 @@ const ProductPage: React.FC = () => {
           <button
             type="button"
             onClick={() => addItem(product, quantity)}
-            className="min-h-[46px] rounded-full bg-[#D9A55B] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#050B14]"
+            className="min-h-[46px] rounded-full bg-[#050B14] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]"
           >
             Add to Cart
           </button>

@@ -18,21 +18,21 @@ export const BrandLoader: React.FC<BrandLoaderProps> = ({
 
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-4 text-center">
-      <div className={`relative flex items-center justify-center overflow-hidden rounded-full border border-[#D9A55B]/35 bg-[#050B14] p-2 ${dim}`}>
+      <div className={`relative flex items-center justify-center overflow-hidden rounded-full border border-[#AD772E]/35 bg-[#F6F1E7] p-2 dark:border-[#D9A55B]/35 dark:bg-[#050B14] ${dim}`}>
         <div
           aria-hidden="true"
-          className="animate-water-fill absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0E3A47] via-[#164E5E]/70 to-transparent"
+          className="animate-water-fill absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#A3C4C7]/60 via-[#DCE8EA]/60 to-transparent dark:from-[#0E3A47] dark:via-[#164E5E]/70"
         />
         <img
           src={BRAND_INFO.logoMark}
           alt="Kundaroma"
           width={64}
           height={64}
-          className="relative z-10 h-full w-full object-contain"
+          className="logo-adaptive relative z-10 h-full w-full object-contain"
         />
       </div>
       {label && (
-        <span className="text-[11px] uppercase tracking-[0.26em] text-[#A3C4C7]">
+        <span className="text-[11px] uppercase tracking-[0.26em] text-[#0E3A47] dark:text-[#A3C4C7]">
           {label}
         </span>
       )}

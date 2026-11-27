@@ -9,14 +9,12 @@ import { Magnetic } from '@/components/Magnetic';
 import { SplitReveal } from '@/components/SplitReveal';
 import { AsyncActionContent } from '@/components/transitions/BrandLoader';
 
-/**
- * Compact, breathable home product spotlight for Kadal (+ slim row when more scents launch).
- */
 export const ProductShowcaseSection: React.FC = () => {
   const bottleTiltRef = useRef<HTMLDivElement>(null);
   const bottleImgRef = useRef<HTMLImageElement>(null);
   const [cartFeedback, setCartFeedback] = useState<'idle' | 'success'>('idle');
   const tierProfile = useUIStore((s) => s.tierProfile);
+  const theme = useUIStore((s) => s.theme);
   const addItem = useCartStore((s) => s.addItem);
   const navigate = useTransitionNavigate();
 
@@ -50,28 +48,27 @@ export const ProductShowcaseSection: React.FC = () => {
   return (
     <section
       aria-label="Featured Fragrance"
-      className="relative w-full bg-[#050B14] px-6 py-24 sm:px-12 sm:py-32"
+      className="relative w-full bg-[#F6F1E7] px-6 py-24 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-black/10 pb-6 dark:border-white/10 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
               03 — Signature Spotlight
             </p>
-            <SplitReveal as="h2" className="font-editorial fluid-h2 mt-2 text-[#F6F1E7]">
+            <SplitReveal as="h2" className="font-editorial fluid-h2 mt-2">
               The Scent of the Coast
             </SplitReveal>
           </div>
           <button
             type="button"
-            onClick={() => navigate('/shop')}
-            className="link-underline self-start text-xs uppercase tracking-[0.22em] text-[#A3C4C7] hover:text-[#D9A55B] sm:self-auto"
+            onClick={(e) => navigate('/shop', { event: e })}
+            className="link-underline self-start text-xs uppercase tracking-[0.22em] text-[#0E3A47] hover:text-[#AD772E] dark:text-[#A3C4C7] dark:hover:text-[#D9A55B] sm:self-auto"
           >
             View All Products
           </button>
         </div>
 
-        {/* Clean single-product spotlight */}
         <article className="grid items-center gap-10 lg:grid-cols-12">
           <div
             onClick={(e) =>
@@ -88,7 +85,13 @@ export const ProductShowcaseSection: React.FC = () => {
           >
             <div
               aria-hidden="true"
-              className="absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(14,58,71,0.7),transparent_70%)]"
+              className="absolute h-72 w-72 rounded-full"
+              style={{
+                background:
+                  theme === 'light'
+                    ? 'radial-gradient(circle, rgba(163,196,199,0.5), transparent 70%)'
+                    : 'radial-gradient(circle, rgba(14,58,71,0.7), transparent 70%)',
+              }}
             />
             <div ref={bottleTiltRef} className="relative z-10 will-change-transform">
               <img
@@ -101,27 +104,27 @@ export const ProductShowcaseSection: React.FC = () => {
                 height={1200}
                 loading="lazy"
                 decoding="async"
-                className="h-[310px] w-auto object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.85)] sm:h-[400px]"
+                className="h-[310px] w-auto object-contain drop-shadow-[0_24px_45px_rgba(5,11,20,0.28)] dark:drop-shadow-[0_28px_55px_rgba(0,0,0,0.85)] sm:h-[400px]"
               />
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <span className="text-xs uppercase tracking-[0.24em] text-[#D9A55B]">
+            <span className="text-xs uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
               {featured.discountLabel} · {featured.weight}
             </span>
 
-            <h3 className="font-editorial fluid-h1 mt-2 text-[#F6F1E7]">{featured.name}</h3>
+            <h3 className="font-editorial fluid-h1 mt-2">{featured.name}</h3>
 
-            <p className="mt-4 max-w-md text-base leading-relaxed text-[#E9DCC6]/85">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#050B14]/80 dark:text-[#E9DCC6]/85">
               {featured.oneLineScent}
             </p>
 
             <div className="mt-6 flex items-baseline gap-4">
-              <span className="font-editorial text-4xl text-[#D9A55B]">
+              <span className="font-editorial text-4xl text-[#AD772E] dark:text-[#D9A55B]">
                 {featured.currency} {featured.price}
               </span>
-              <span className="text-base text-white/40 line-through">
+              <span className="text-base text-[#050B14]/40 line-through dark:text-white/40">
                 {featured.currency} {featured.originalPrice}
               </span>
             </div>
@@ -135,7 +138,7 @@ export const ProductShowcaseSection: React.FC = () => {
                     setCartFeedback('success');
                     window.setTimeout(() => setCartFeedback('idle'), 900);
                   }}
-                  className="min-h-[46px] rounded-full bg-[#D9A55B] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14] transition-transform hover:scale-[1.03]"
+                  className="min-h-[46px] rounded-full bg-[#050B14] px-8 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#F6F1E7] transition-transform hover:scale-[1.03] dark:bg-[#D9A55B] dark:text-[#050B14]"
                 >
                   <AsyncActionContent state={cartFeedback} idleLabel="Add to Cart" />
                 </button>
@@ -150,30 +153,25 @@ export const ProductShowcaseSection: React.FC = () => {
                       productImage: featured.image,
                     })
                   }
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#E9DCC6]/30 px-7 py-3 text-xs uppercase tracking-[0.22em] text-[#F6F1E7] hover:border-[#D9A55B]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#050B14]/30 px-7 py-3 text-xs uppercase tracking-[0.22em] text-[#050B14] hover:border-[#AD772E] dark:border-[#E9DCC6]/30 dark:text-[#F6F1E7] dark:hover:border-[#D9A55B]"
                 >
-                  View <ArrowUpRight className="h-4 w-4 text-[#D9A55B]" />
+                  View <ArrowUpRight className="h-4 w-4 text-[#AD772E] dark:text-[#D9A55B]" />
                 </button>
               </Magnetic>
             </div>
           </div>
         </article>
 
-        {/* Tidy horizontal carousel slot when more products exist */}
         {additional.length > 0 && (
-          <div className="mt-14 flex gap-6 overflow-x-auto border-t border-white/10 pt-10">
+          <div className="mt-14 flex gap-6 overflow-x-auto border-t border-black/10 pt-10 dark:border-white/10">
             {additional.map((item) => (
               <div
                 key={item.slug}
-                className="min-w-[260px] flex-1 rounded-3xl border border-white/10 bg-white/[0.02] p-6"
+                className="min-w-[260px] flex-1 rounded-3xl border border-black/10 bg-black/[0.02] p-6 dark:border-white/10 dark:bg-white/[0.02]"
               >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="mx-auto h-44 w-auto object-contain"
-                />
-                <h4 className="font-editorial mt-4 text-2xl text-[#F6F1E7]">{item.name}</h4>
-                <p className="mt-1 text-xs text-[#E9DCC6]/70">{item.oneLineScent}</p>
+                <img src={item.image} alt={item.name} className="mx-auto h-44 w-auto object-contain" />
+                <h4 className="font-editorial mt-4 text-2xl">{item.name}</h4>
+                <p className="mt-1 text-xs opacity-70">{item.oneLineScent}</p>
               </div>
             ))}
           </div>

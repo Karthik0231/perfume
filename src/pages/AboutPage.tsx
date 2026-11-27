@@ -14,16 +14,16 @@ const AboutPage: React.FC = () => {
         <meta name="description" content={STORY_COPY.lead} />
       </Helmet>
 
-      <article className="min-h-[100svh] bg-[#050B14] px-6 pb-24 pt-32 text-[#F6F1E7] sm:px-12 sm:pt-36">
+      <article className="min-h-[100svh] bg-[#F6F1E7] px-6 pb-24 pt-32 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12 sm:pt-36">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
             About Us · {BRAND_INFO.founder}
           </p>
           <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4">
             {STORY_COPY.heading}
           </SplitReveal>
 
-          <p className="font-editorial mt-8 max-w-4xl text-3xl font-light leading-snug text-[#E9DCC6] sm:text-5xl">
+          <p className="font-editorial mt-8 max-w-4xl text-3xl font-light leading-snug text-[#0E3A47] dark:text-[#E9DCC6] sm:text-5xl">
             {STORY_COPY.lead}
           </p>
 
@@ -36,7 +36,7 @@ const AboutPage: React.FC = () => {
                 className="rounded-[2.5rem]"
               />
             </div>
-            <div className="space-y-6 text-base leading-relaxed text-[#E9DCC6]/85 lg:col-span-6">
+            <div className="space-y-6 text-base leading-relaxed opacity-85 lg:col-span-6">
               {STORY_COPY.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -45,7 +45,7 @@ const AboutPage: React.FC = () => {
                   href="https://instagram.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#D9A55B]/45 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#D9A55B] hover:bg-[#D9A55B] hover:text-[#050B14]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#AD772E]/50 px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#AD772E] hover:bg-[#AD772E] hover:text-[#F6F1E7] dark:border-[#D9A55B]/45 dark:text-[#D9A55B] dark:hover:bg-[#D9A55B] dark:hover:text-[#050B14]"
                 >
                   <Instagram className="h-4 w-4" /> Follow {BRAND_INFO.founder}
                 </a>
@@ -53,18 +53,20 @@ const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-24 grid items-center gap-12 border-t border-white/10 pt-20 lg:grid-cols-12">
+          <div className="mt-24 grid items-center gap-12 border-t border-black/10 pt-20 dark:border-white/10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-6">
-              <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">Craft</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
+                Craft
+              </p>
               <SplitReveal as="h2" className="font-editorial fluid-h2">
                 {ABOUT_ART_COPY.heading}
               </SplitReveal>
               {ABOUT_ART_COPY.paragraphs.map((p, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-[#E9DCC6]/85">
+                <p key={idx} className="text-base leading-relaxed opacity-85">
                   {p}
                 </p>
               ))}
-              <p className="font-editorial text-2xl italic text-[#D9A55B]">
+              <p className="font-editorial text-2xl italic text-[#AD772E] dark:text-[#D9A55B]">
                 {BRAND_INFO.chemistryLine}
               </p>
             </div>

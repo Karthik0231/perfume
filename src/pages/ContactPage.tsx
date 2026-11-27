@@ -26,6 +26,9 @@ const ContactPage: React.FC = () => {
     }
   };
 
+  const inputCls =
+    'rounded-xl border border-black/15 bg-black/[0.03] px-4 py-3.5 text-sm outline-none focus:border-[#AD772E] dark:border-white/15 dark:bg-white/5 dark:focus:border-[#D9A55B]';
+
   return (
     <>
       <Helmet>
@@ -33,38 +36,46 @@ const ContactPage: React.FC = () => {
         <meta name="description" content={BRAND_INFO.helpText} />
       </Helmet>
 
-      <section className="min-h-screen bg-[#050B14] px-6 pb-24 pt-36 text-[#F6F1E7] sm:px-12">
+      <section className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">GET IN TOUCH</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
+              GET IN TOUCH
+            </p>
             <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4">
               Contact Us
             </SplitReveal>
-            <p className="mt-4 text-base text-[#E9DCC6]/80">
+            <p className="mt-4 text-base opacity-80">
               Visit one of our agency locations or contact us today.
             </p>
 
-            <div className="mt-10 space-y-6 border-t border-white/10 pt-8 text-sm text-[#E9DCC6]/85">
+            <div className="mt-10 space-y-6 border-t border-black/10 pt-8 text-sm opacity-85 dark:border-white/10">
               <div className="flex gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#D9A55B]" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#AD772E] dark:text-[#D9A55B]" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#A3C4C7]">Head Office</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                    Head Office
+                  </p>
                   <p className="mt-1 leading-relaxed">{BRAND_INFO.address}</p>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#D9A55B]" />
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#AD772E] dark:text-[#D9A55B]" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#A3C4C7]">Email</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                    Email
+                  </p>
                   <a href={`mailto:${BRAND_INFO.email}`} className="link-underline mt-1">
                     {BRAND_INFO.email}
                   </a>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#D9A55B]" />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#AD772E] dark:text-[#D9A55B]" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#A3C4C7]">Hours</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                    Hours
+                  </p>
                   <p className="mt-1">{BRAND_INFO.hours}</p>
                 </div>
               </div>
@@ -72,8 +83,10 @@ const ContactPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[2.5rem] border border-white/10 bg-white/[0.03] p-8 sm:p-10">
-              <p className="text-xs uppercase tracking-[0.26em] text-[#D9A55B]">LEAVE A MESSAGE</p>
+            <div className="rounded-[2.5rem] border border-black/10 bg-black/[0.03] p-8 dark:border-white/10 dark:bg-white/[0.03] sm:p-10">
+              <p className="text-xs uppercase tracking-[0.26em] text-[#AD772E] dark:text-[#D9A55B]">
+                LEAVE A MESSAGE
+              </p>
               <h2 className="font-editorial mt-2 text-3xl">We love to hear from you</h2>
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -84,7 +97,7 @@ const ContactPage: React.FC = () => {
                     placeholder="Your Name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                   <input
                     type="email"
@@ -92,7 +105,7 @@ const ContactPage: React.FC = () => {
                     placeholder="Email Address"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-[#D9A55B]"
+                    className={inputCls}
                   />
                 </div>
                 <input
@@ -100,7 +113,7 @@ const ContactPage: React.FC = () => {
                   placeholder="Subject"
                   value={form.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-[#D9A55B]"
+                  className={`w-full ${inputCls}`}
                 />
                 <textarea
                   required
@@ -108,14 +121,14 @@ const ContactPage: React.FC = () => {
                   placeholder="Your Message"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-[#D9A55B]"
+                  className={`w-full ${inputCls}`}
                 />
-                {feedback && <p className="text-xs text-[#A3C4C7]">{feedback}</p>}
+                {feedback && <p className="text-xs text-[#0E3A47] dark:text-[#A3C4C7]">{feedback}</p>}
                 <Magnetic>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-full bg-[#D9A55B] px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#050B14]"
+                    className="rounded-full bg-[#050B14] px-9 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#F6F1E7] dark:bg-[#D9A55B] dark:text-[#050B14]"
                   >
                     {submitting ? 'Sending...' : 'Submit'}
                   </button>

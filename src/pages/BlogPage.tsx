@@ -18,9 +18,11 @@ const BlogPage: React.FC = () => {
         />
       </Helmet>
 
-      <section className="min-h-screen bg-[#050B14] px-6 pb-24 pt-36 text-[#F6F1E7] sm:px-12">
+      <section className="min-h-screen bg-[#F6F1E7] px-6 pb-24 pt-36 text-[#050B14] dark:bg-[#050B14] dark:text-[#F6F1E7] sm:px-12">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#D9A55B]">Journal</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-[#AD772E] dark:text-[#D9A55B]">
+            Journal
+          </p>
           <SplitReveal as="h1" className="font-editorial fluid-h1 mt-4">
             Fragrance Stories &amp; Tips
           </SplitReveal>
@@ -31,7 +33,7 @@ const BlogPage: React.FC = () => {
               return (
                 <article
                   key={post.slug}
-                  className="grid items-center gap-10 border-t border-white/15 pt-12 lg:grid-cols-12"
+                  className="grid items-center gap-10 border-t border-black/10 pt-12 dark:border-white/15 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-5">
                     <ParallaxImage
@@ -42,20 +44,16 @@ const BlogPage: React.FC = () => {
                     />
                   </div>
                   <div className="lg:col-span-7">
-                    <div className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#A3C4C7]">
-                      <span className="text-[#D9A55B]">{post.date}</span>
+                    <div className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#0E3A47] dark:text-[#A3C4C7]">
+                      <span className="text-[#AD772E] dark:text-[#D9A55B]">{post.date}</span>
                       <span>{post.category}</span>
                       <span>{post.readTime}</span>
                     </div>
-                    <h2 className="font-editorial mt-3 text-3xl text-[#F6F1E7] sm:text-4xl">
-                      {post.title}
-                    </h2>
-                    <p className="mt-4 text-base leading-relaxed text-[#E9DCC6]/80">
-                      {post.excerpt}
-                    </p>
+                    <h2 className="font-editorial mt-3 text-3xl sm:text-4xl">{post.title}</h2>
+                    <p className="mt-4 text-base leading-relaxed opacity-80">{post.excerpt}</p>
 
                     {isOpen && (
-                      <div className="mt-5 space-y-3 border-l border-[#D9A55B]/40 pl-4 text-sm leading-relaxed text-[#E9DCC6]/90">
+                      <div className="mt-5 space-y-3 border-l border-[#AD772E]/50 pl-4 text-sm leading-relaxed opacity-90 dark:border-[#D9A55B]/40">
                         {post.content.map((para, i) => (
                           <p key={i}>{para}</p>
                         ))}
@@ -65,7 +63,7 @@ const BlogPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setExpandedSlug(isOpen ? null : post.slug)}
-                      className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#D9A55B] hover:text-[#F6F1E7]"
+                      className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#AD772E] hover:opacity-75 dark:text-[#D9A55B]"
                     >
                       {isOpen ? 'Close Story' : 'Continue Reading'}{' '}
                       <ArrowRight className="h-3.5 w-3.5" />

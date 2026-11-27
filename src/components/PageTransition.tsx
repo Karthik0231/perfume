@@ -85,6 +85,7 @@ export const PageTransition: React.FC = () => {
   const routeAnnouncement = useUIStore((s) => s.routeAnnouncement);
   const setRouteAnnouncement = useUIStore((s) => s.setRouteAnnouncement);
   const tierProfile = useUIStore((s) => s.tierProfile);
+  const theme = useUIStore((s) => s.theme);
 
   /* run a timeline and resolve when it completes */
   const play = (build: (tl: ReturnType<typeof gsap.timeline>) => void) =>
@@ -135,8 +136,8 @@ export const PageTransition: React.FC = () => {
     const tier = tierProfile.tier;
     const lite = tierProfile.reducedMotion || tier === 'low';
     const T = mobile ? DROP.mobile : DROP.desktop;
-    const seaColor = meta.waveColors[2];
-    const foamColor = meta.waveColors[0];
+    const seaColor = theme === 'light' ? '#F6F1E7' : meta.waveColors[2];
+    const foamColor = theme === 'light' ? '#A3C4C7' : meta.waveColors[0];
 
     const rings = gsap.utils.toArray<HTMLElement>('.t-ring', overlay);
     const dots = gsap.utils.toArray<HTMLElement>('.t-dot', overlay);
@@ -439,16 +440,16 @@ export const PageTransition: React.FC = () => {
             alt=""
             width={321}
             height={92}
-            className="h-12 w-auto object-contain sm:h-16"
+            className="logo-adaptive h-12 w-auto object-contain sm:h-16"
           />
-          <div ref={lineRef} className="my-4 h-px w-44 origin-left bg-[#D9A55B]" />
-          <p ref={titleRef} className="font-editorial text-4xl italic text-[#F6F1E7] sm:text-6xl" />
-          <div className="mt-4 flex items-center gap-3 text-sm tracking-wide text-[#E9DCC6]/80">
+          <div ref={lineRef} className="my-4 h-px w-44 origin-left bg-[#AD772E] dark:bg-[#D9A55B]" />
+          <p ref={titleRef} className="font-editorial text-4xl italic text-[#050B14] dark:text-[#F6F1E7] sm:text-6xl" />
+          <div className="mt-4 flex items-center gap-3 text-sm tracking-wide text-[#0E3A47] dark:text-[#E9DCC6]/80">
             <span ref={subtitleRef} />
             <span className="flex items-center gap-1.5">
-              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#D9A55B]" />
-              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#D9A55B]" />
-              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#D9A55B]" />
+              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />
+              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />
+              <span className="t-dot h-1.5 w-1.5 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />
             </span>
           </div>
         </div>
@@ -462,6 +463,7 @@ export const PageTransition: React.FC = () => {
       >
         <img
           ref={flightImgRef}
+          src="/assets/bottle-kadal.webp"
           alt=""
           draggable={false}
           className="h-full w-full select-none object-contain"

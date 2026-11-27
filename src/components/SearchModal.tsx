@@ -58,7 +58,7 @@ export const SearchModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-start justify-center bg-black/80 px-4 pt-20 backdrop-blur-lg"
+      className="fixed inset-0 z-[80] flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-lg dark:bg-black/80"
       role="dialog"
       aria-modal="true"
       aria-label="Search fragrances"
@@ -68,23 +68,23 @@ export const SearchModal: React.FC = () => {
     >
       <div
         ref={boxRef}
-        className="glass-ui w-full max-w-2xl rounded-3xl border border-[#E9DCC6]/20 bg-[#050B14]/95 p-6 shadow-2xl"
+        className="glass-ui w-full max-w-2xl rounded-3xl border border-black/15 bg-[#F6F1E7]/95 p-6 text-[#050B14] shadow-2xl dark:border-[#E9DCC6]/20 dark:bg-[#050B14]/95 dark:text-[#F6F1E7]"
       >
-        <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-          <Search className="h-5 w-5 text-[#D9A55B]" />
+        <div className="flex items-center gap-3 border-b border-black/10 pb-4 dark:border-white/10">
+          <Search className="h-5 w-5 text-[#AD772E] dark:text-[#D9A55B]" />
           <input
             type="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={BRAND_INFO.searchPlaceholder}
-            className="w-full bg-transparent text-base text-[#F6F1E7] placeholder:text-[#A3C4C7]/50 focus:outline-none"
+            className="w-full bg-transparent text-base placeholder:text-[#050B14]/45 focus:outline-none dark:placeholder:text-[#A3C4C7]/50"
           />
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Close search"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-black/15 dark:border-white/15"
           >
             <X className="h-4 w-4" />
           </button>
@@ -92,11 +92,13 @@ export const SearchModal: React.FC = () => {
 
         <div className="mt-5 max-h-[60vh] space-y-6 overflow-y-auto">
           <div>
-            <p className="mb-3 text-[11px] uppercase tracking-[0.24em] text-[#D9A55B]">
+            <p className="mb-3 text-[11px] uppercase tracking-[0.24em] text-[#AD772E] dark:text-[#D9A55B]">
               Fragrances
             </p>
             {results.matchedProducts.length === 0 ? (
-              <p className="text-sm text-[#A3C4C7]/70">No perfumes matched your search.</p>
+              <p className="text-sm text-[#0E3A47] dark:text-[#A3C4C7]/70">
+                No perfumes matched your search.
+              </p>
             ) : (
               <div className="space-y-2">
                 {results.matchedProducts.map((p) => (
@@ -104,26 +106,26 @@ export const SearchModal: React.FC = () => {
                     key={p.slug}
                     type="button"
                     onClick={() => go(`/buy-now/${p.slug}`)}
-                    className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-[#D9A55B]/50"
+                    className="flex w-full items-center justify-between rounded-2xl border border-black/10 bg-black/[0.03] p-3 text-left transition-colors hover:border-[#AD772E]/50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-[#D9A55B]/50"
                   >
                     <div className="flex items-center gap-4">
                       <img
                         src={p.image}
                         alt={p.name}
-                        className="h-14 w-12 rounded-lg bg-[#050B14] object-contain"
+                        className="h-14 w-12 rounded-lg bg-[#EFE5D4] object-contain dark:bg-[#050B14]"
                       />
                       <div>
-                        <p className="font-editorial text-xl text-[#F6F1E7]">{p.name}</p>
-                        <p className="text-xs text-[#A3C4C7]">
+                        <p className="font-editorial text-xl">{p.name}</p>
+                        <p className="text-xs text-[#0E3A47] dark:text-[#A3C4C7]">
                           {p.subtitle} · Top: {p.notes.top.join(', ')}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-semibold text-[#D9A55B]">
+                      <span className="text-sm font-semibold text-[#AD772E] dark:text-[#D9A55B]">
                         {p.currency} {p.price}
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-[#E9DCC6]" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </div>
                   </button>
                 ))}
@@ -132,7 +134,7 @@ export const SearchModal: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] uppercase tracking-[0.24em] text-[#A3C4C7]">
+            <p className="mb-3 text-[11px] uppercase tracking-[0.24em] text-[#0E3A47] dark:text-[#A3C4C7]">
               Fragrance Stories &amp; Tips
             </p>
             <div className="space-y-2">
@@ -141,21 +143,21 @@ export const SearchModal: React.FC = () => {
                   key={story.slug}
                   type="button"
                   onClick={() => go('/blog')}
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-[#E9DCC6]/85 hover:bg-white/5"
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm opacity-85 hover:bg-black/5 dark:hover:bg-white/5"
                 >
                   <span>{story.title}</span>
-                  <span className="text-xs text-[#D9A55B]">{story.date}</span>
+                  <span className="text-xs text-[#AD772E] dark:text-[#D9A55B]">{story.date}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="border-t border-white/10 pt-3 text-xs text-[#A3C4C7]/75">
+          <p className="border-t border-black/10 pt-3 text-xs text-[#0E3A47]/80 dark:border-white/10 dark:text-[#A3C4C7]/75">
             {BRAND_INFO.helpText}{' '}
             <button
               type="button"
               onClick={() => go('/contact')}
-              className="text-[#D9A55B] underline"
+              className="text-[#AD772E] underline dark:text-[#D9A55B]"
             >
               Contact Us
             </button>

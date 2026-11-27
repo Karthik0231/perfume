@@ -66,10 +66,10 @@ export const SplitReveal: React.FC<SplitRevealProps> = ({
         force3D: true,
         scrollTrigger: triggerOnScroll
           ? {
-              trigger: el,
-              start,
-              once: true,
-            }
+            trigger: el,
+            start,
+            once: true,
+          }
           : undefined,
       });
 

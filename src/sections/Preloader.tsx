@@ -7,7 +7,6 @@ const PRELOAD_ASSETS = [
   '/assets/logo-full.webp',
   '/assets/logo-mark.webp',
   '/assets/bottle-kadal.webp',
-  '/assets/hero-ocean-mist.webp',
 ];
 
 const RING_RADIUS = 58;
@@ -26,12 +25,17 @@ export const Preloader: React.FC = () => {
   const preloaderDone = useUIStore((s) => s.preloaderDone);
   const setPreloaderDone = useUIStore((s) => s.setPreloaderDone);
   const reducedMotion = useUIStore((s) => s.tierProfile.reducedMotion);
+  const theme = useUIStore((s) => s.theme);
 
   useEffect(() => {
     if (preloaderDone) return;
 
+    const assets = [
+      ...PRELOAD_ASSETS,
+      theme === 'light' ? '/assets/hero-ocean-day.webp' : '/assets/hero-ocean-mist.webp',
+    ];
     let loaded = 0;
-    const total = PRELOAD_ASSETS.length;
+    const total = assets.length;
     const proxy = { val: 0 };
 
     const updateTween = (target: number) => {
@@ -46,7 +50,7 @@ export const Preloader: React.FC = () => {
       });
     };
 
-    PRELOAD_ASSETS.forEach((src) => {
+    assets.forEach((src) => {
       const img = new Image();
       const markOne = () => {
         loaded += 1;
@@ -132,41 +136,35 @@ export const Preloader: React.FC = () => {
 
   const dashOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
 
+  const ringTrack = theme === 'light' ? 'rgba(5, 11, 20, 0.14)' : 'rgba(233, 220, 198, 0.14)';
+  const ringGold = theme === 'light' ? '#AD772E' : '#D9A55B';
+
   return (
     <div
       ref={rootRef}
       role="status"
       aria-label="Loading Kundaroma experience"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-transparent px-6 text-[#F6F1E7]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-transparent px-6 text-[#050B14] dark:text-[#F6F1E7]"
     >
-      {/* Dual split curtains */}
       <div
         ref={topCurtainRef}
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#050B14] to-[#071D26] will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#F6F1E7] to-[#DCE8EA] dark:from-[#050B14] dark:to-[#071D26] will-change-transform"
       />
       <div
         ref={bottomCurtainRef}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050B14] to-[#071D26] will-change-transform"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#F6F1E7] to-[#DCE8EA] dark:from-[#050B14] dark:to-[#071D26] will-change-transform"
       />
 
       <div className="relative z-10 flex flex-col items-center text-center">
-        {/* Orbital progress gauge */}
         <div ref={emblemRef} className="relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
           <svg className="h-full w-full -rotate-90" viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r={RING_RADIUS} fill="none" stroke={ringTrack} strokeWidth="1.5" />
             <circle
               cx="66"
               cy="66"
               r={RING_RADIUS}
               fill="none"
-              stroke="rgba(233, 220, 198, 0.14)"
-              strokeWidth="1.5"
-            />
-            <circle
-              cx="66"
-              cy="66"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="#D9A55B"
+              stroke={ringGold}
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray={RING_CIRCUMFERENCE}
@@ -174,9 +172,7 @@ export const Preloader: React.FC = () => {
               className="transition-[stroke-dashoffset] duration-200"
             />
           </svg>
-          <span className="font-editorial absolute text-xl tabular-nums text-[#F6F1E7] sm:text-2xl">
-            {progress}%
-          </span>
+          <span className="font-editorial absolute text-xl tabular-nums sm:text-2xl">{progress}%</span>
         </div>
 
         <img
@@ -185,14 +181,14 @@ export const Preloader: React.FC = () => {
           alt="Kundaroma by Sushmitha Saligrama"
           width={321}
           height={92}
-          className="mt-7 h-12 w-auto object-contain sm:h-16"
+          className="logo-adaptive mt-7 h-12 w-auto object-contain sm:h-16"
         />
 
-        <div className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#A3C4C7]">
+        <div className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#0E3A47] dark:text-[#A3C4C7]">
           <span>Top</span>
-          <span className="h-1 w-1 rounded-full bg-[#D9A55B]" />
+          <span className="h-1 w-1 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />
           <span>Heart</span>
-          <span className="h-1 w-1 rounded-full bg-[#D9A55B]" />
+          <span className="h-1 w-1 rounded-full bg-[#AD772E] dark:bg-[#D9A55B]" />
           <span>Base</span>
         </div>
       </div>
